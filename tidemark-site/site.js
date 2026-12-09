@@ -182,3 +182,55 @@
   }
   window.addEventListener('scroll', measure, {passive:true}); window.addEventListener('resize', measure); measure();
 })();
+
+/* home option C: a frame sequence played by the scrollbar */
+(function(){
+  var track = document.getElementById('film'); if (!track) return;
+  var stage = track.querySelector('.fm'), cv = stage.querySelector('canvas'), ctx = cv.getContext('2d');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var N = +track.getAttribute('data-frames'), small = window.matchMedia('(max-width: 980px)').matches;
+  var set = small ? 'm' : 'd', frames = new Array(N), cur = 0, target = 0, raf = 0, step = -1, shown = -1;
+  var url = function(i){ return 'film/' + set + '/f' + ('00' + (i + 1)).slice(-3) + '.webp'; };
+  if (reduce) { stage.querySelector('.fm-poster').src = url(N - 1); return; }
+  if (small) { cv.width = 592; cv.height = 576; stage.querySelector('.fm-poster').src = url(0); }
+  var clamp = function(x){ return x < 0 ? 0 : x > 1 ? 1 : x; };
+  var ramp = function(a, b, x){ return clamp((x - a) / (b - a)); };
+  var ease = function(x){ return x * x * (3 - 2 * x); };
+
+  /* load coarse to fine, six at a time, so a fast scroller always has a near frame */
+  var order = [0], seen = {0:1};
+  for (var gap = 32; gap >= 1; gap = gap >> 1) for (var i = 0; i < N; i += gap) if (!seen[i]) { seen[i] = 1; order.push(i); }
+  var next = 0, live = 0;
+  function pump(){
+    while (live < 6 && next < order.length) (function(i){
+      live++; var im = new Image();
+      im.onload = function(){ frames[i] = im; live--; if (shown < 0 || Math.abs(i - want()) < Math.abs(shown - want())) draw(); pump(); };
+      im.onerror = function(){ live--; pump(); };
+      im.src = url(i);
+    })(order[next++]);
+  }
+  /* 0-.08 rest, .08-.36 the block comes apart, .36-.86 it hangs open while the light keeps moving, .88-1 it closes */
+  var OPEN = Math.round(N * .68);
+  function want(){
+    var f = cur < .36 ? ease(ramp(.08, .36, cur)) * OPEN : cur < .88 ? OPEN + ramp(.36, .86, cur) * (N - 1 - OPEN) : (1 - ease(ramp(.88, .99, cur))) * OPEN;
+    return Math.max(0, Math.min(N - 1, Math.round(f)));
+  }
+  function draw(){
+    var w = want(), best = -1;
+    for (var d = 0; d < N && best < 0; d++) { if (frames[w - d]) best = w - d; else if (frames[w + d]) best = w + d; }
+    if (best < 0 || best === shown) return;
+    shown = best; ctx.drawImage(frames[best], 0, 0, cv.width, cv.height);
+  }
+  function paint(){
+    raf = 0; cur += (target - cur) * .16; if (Math.abs(target - cur) < .0005) cur = target;
+    draw();
+    var s = cur < .2 ? 0 : cur < .44 ? 1 : cur < .58 ? 2 : cur < .72 ? 3 : cur < .87 ? 4 : 5;
+    if (s !== step) { step = s; stage.setAttribute('data-s', s); }
+    if (cur !== target) raf = requestAnimationFrame(paint);
+  }
+  function measure(){
+    target = clamp(-track.getBoundingClientRect().top / Math.max(1, track.offsetHeight - window.innerHeight));
+    if (!raf) raf = requestAnimationFrame(paint);
+  }
+  pump(); window.addEventListener('scroll', measure, {passive:true}); window.addEventListener('resize', measure); measure();
+})();

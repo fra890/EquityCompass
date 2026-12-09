@@ -46,7 +46,7 @@ def footer(extra=""):
     {extra}
     <p>Landscape imagery on this page is illustrative and was created with AI image tools. It does not depict a specific location, company, event, client, or outcome.</p>
     <p>Form ADV Part 2A and Form CRS are available at tidemarkfp.com and adviserinfo.sec.gov.</p>
-    <p class="pages"><a href="index.html">Home</a><a href="home-b.html">Home option B</a><a href="equity.html">Equity compensation</a><a href="biotech.html">Biotech executives</a><a href="engineers.html">Engineers</a><a href="team.html">Our team</a><a href="process.html">Process and fees</a><a href="advisors.html">For advisors</a></p>
+    <p class="pages"><a href="index.html">Home</a><a href="home-b.html">Home option B</a><a href="home-c.html">Home option C</a><a href="equity.html">Equity compensation</a><a href="biotech.html">Biotech executives</a><a href="engineers.html">Engineers</a><a href="team.html">Our team</a><a href="process.html">Process and fees</a><a href="advisors.html">For advisors</a></p>
   </div>
 </footer>
 <script src="site.js"></script>
@@ -1044,6 +1044,7 @@ if __name__ == "__main__":
     out = {"index.html": home()}
     b = out["index.html"]; i = b.index('<div class="hero-track"'); j = b.index('<div class="press">')
     out["home-b.html"] = (b[:i] + open(os.path.join(ROOT, "tools", "decon.html")).read() + b[j:]).replace("<title>Tidemark Home and Profession Pages</title>", "<title>Tidemark Home Option B</title>")
+    out["home-c.html"] = (b[:i] + open(os.path.join(ROOT, "tools", "film.html")).read() + b[j:]).replace("<title>Tidemark Home and Profession Pages</title>", "<title>Tidemark Home Option C</title>")
     for p in (EQUITY, BIOTECH, ENGINEERS): out[p["file"]] = page(p)
     out["team.html"] = team(); out["process.html"] = process(); out["advisors.html"] = for_advisors()
     for p in TEAM: out[p["slug"] + ".html"] = advisor_long(p) if p["slug"] in PAGE else advisor_short(p)
