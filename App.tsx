@@ -5,7 +5,7 @@ import { ClientDetail } from './components/ClientDetail';
 import { VestingCalendar } from './components/VestingCalendar';
 import { Button } from './components/Button';
 import { Login } from './components/Login';
-import { Users, LayoutGrid, LogOut, Search, Loader2, Menu, X, CalendarDays, Briefcase, Trash2, Settings, Palette } from 'lucide-react';
+import { Users, LayoutGrid, LogOut, Search, Loader2, Menu, X, CalendarDays, Briefcase, Trash2, Settings, Palette, Scale } from 'lucide-react';
 import { useAuth } from './contexts/AuthContext';
 import { getClients, saveClient, deleteClient, getAdvisorProfile, saveAdvisorProfile } from './services/supabaseService';
 
@@ -259,6 +259,16 @@ const App: React.FC = () => {
             <CalendarDays size={20} />
             <span className="font-medium">Vesting Calendar</span>
           </button>
+
+          <a
+            href="/borrowing-compass.html"
+            target="_blank"
+            rel="noopener"
+            className="w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-colors hover:bg-slate-800"
+          >
+            <Scale size={20} />
+            <span className="font-medium">Borrowing Compass</span>
+          </a>
         </nav>
 
         <div className="p-4 border-t border-slate-700/50">
