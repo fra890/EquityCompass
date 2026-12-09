@@ -158,3 +158,27 @@
     iso.addEventListener('input', calcIso); iso.addEventListener('submit', function(e){ e.preventDefault(); }); calcIso();
   }
 })();
+
+/* home option B: the statement that comes apart */
+(function(){
+  var track = document.getElementById('decon'); if (!track) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var stage = track.querySelector('.dc'), cur = 0, target = 0, raf = 0, step = -1;
+  var clamp = function(x){ return x < 0 ? 0 : x > 1 ? 1 : x; };
+  var ease = function(a, b, x){ x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
+  function paint(){
+    raf = 0; cur += (target - cur) * .14; if (Math.abs(target - cur) < .0005) cur = target;
+    var close = ease(.86, .97, cur);
+    stage.style.setProperty('--tilt', (ease(.04, .17, cur) * (1 - close * .45)).toFixed(4));
+    stage.style.setProperty('--open', (ease(.1, .24, cur) * (1 - close)).toFixed(4));
+    var s = cur < .13 ? 0 : cur < .32 ? 1 : cur < .5 ? 2 : cur < .68 ? 3 : cur < .85 ? 4 : 5;
+    if (s !== step) { step = s; stage.setAttribute('data-s', s); }
+    if (cur !== target) raf = requestAnimationFrame(paint);
+  }
+  function measure(){
+    var span = track.offsetHeight - window.innerHeight;
+    target = clamp(-track.getBoundingClientRect().top / Math.max(1, span));
+    if (!raf) raf = requestAnimationFrame(paint);
+  }
+  window.addEventListener('scroll', measure, {passive:true}); window.addEventListener('resize', measure); measure();
+})();
