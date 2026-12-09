@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frank Alvarez Advisor Page</title>
+<meta name="claude:search" content="Draft advisor web page for Frank Alvarez of Tidemark Financial Partners, written for equity-compensated professionals. A layered coastal hero with scroll depth leads into who he works with, an RSU withholding gap illustration, fit criteria, process, minimums, questions and contact. Navy, tide blue and ivory wealth management landing page.">
+<style>
+/* Layout idea: one coastal scene in depth layers opens the page; below it, a quiet left-aligned
+   editorial column on a 12-col grid, with the tide line as the only recurring ornament. */
+:root{
+  --ink:#0C2033;        /* deep navy, text and dark bands */
+  --tide:#0B668F;       /* tide blue, links and the one saturated band */
+  --paper:#F6F4EE;      /* page */
+  --foam:#FFFEFB;       /* raised surfaces */
+  --slate:#405365;      /* body text */
+  --mist:#C9D3DB;       /* hairlines on light */
+  --dawn:#EBDDC2;       /* horizon glow, fine accents on dark */
+  --deep:#081828;
+  --display:"Cormorant Garamond","Cormorant","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --body:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+@font-face{font-family:"Cormorant Garamond";src:url(fonts/cormorant-garamond-latin-wght-normal.woff2) format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(fonts/cormorant-garamond-latin-wght-italic.woff2) format("woff2");font-weight:300 700;font-style:italic;font-display:swap}
+@font-face{font-family:"Hanken Grotesk";src:url(fonts/hanken-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--slate);font:400 17px/1.65 var(--body);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+p,h1,h2,h3,ul,ol,blockquote,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--tide);text-underline-offset:3px}
+a:hover{color:var(--ink)}
+:focus-visible{outline:2px solid var(--tide);outline-offset:3px}
+.on-dark :focus-visible{outline-color:var(--dawn)}
+
+.w{width:min(1180px,100% - 48px);margin-inline:auto}
+.band{padding-block:clamp(72px,9vw,128px)}
+.on-dark{background:var(--ink);color:#C5D0DA}
+.on-dark a:not(.btn){color:var(--foam)}
+
+.d1,.d2,.d3,.fig{font-family:var(--display);font-weight:500;color:var(--ink);text-wrap:balance;font-variant-numeric:lining-nums}
+.on-dark .d1,.on-dark .d2,.on-dark .d3,.on-dark .fig{color:var(--foam)}
+.d1{font-size:clamp(44px,6.4vw,92px);line-height:.98;letter-spacing:-.022em}
+.d2{font-size:clamp(34px,4.2vw,56px);line-height:1.04;letter-spacing:-.018em}
+.d3{font-size:clamp(25px,2.3vw,31px);line-height:1.14;letter-spacing:-.01em}
+.d1 em,.d2 em{font-style:italic;font-weight:400}
+.lede{font-size:clamp(18px,1.5vw,20px);line-height:1.6;max-width:62ch}
+.note{font-size:14px;line-height:1.6}
+.tag{font:600 13px/1.4 var(--body);letter-spacing:.02em;color:var(--tide)}
+.on-dark .tag{color:var(--dawn)}
+.stack{display:flex;flex-direction:column;gap:22px}
+.head{max-width:780px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;font:600 15px/1.2 var(--body);letter-spacing:.01em;text-decoration:none;padding:17px 28px;border-radius:2px;transition:background .2s,color .2s}
+.btn-light{background:var(--foam);color:var(--ink)}
+.btn-light:hover{background:var(--dawn);color:var(--ink)}
+.btn-ink{background:var(--ink);color:var(--foam)}
+.btn-ink:hover{background:var(--tide);color:var(--foam)}
+
+/* the tide line: the one ornament */
+.tideline{display:block;width:100%;height:14px;color:var(--tide);opacity:.55}
+.on-dark .tideline{color:var(--dawn);opacity:.5}
+
+/* ---------- header ---------- */
+.top{position:fixed;inset:0 0 auto 0;z-index:50;color:var(--foam);transition:background .3s,color .3s,box-shadow .3s}
+.top .w{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:20px;transition:padding .3s}
+.top.solid{background:rgba(246,244,238,.94);backdrop-filter:blur(10px);color:var(--ink);box-shadow:0 1px 0 var(--mist)}
+.top.solid .w{padding-block:12px}
+.mark{text-decoration:none;color:inherit;line-height:1}
+.mark b{display:block;font:500 27px/1 var(--display);letter-spacing:.09em}
+.mark span{display:block;font:500 9.5px/1 var(--body);letter-spacing:.36em;text-transform:uppercase;margin-top:6px;opacity:.8}
+.top nav{display:flex;align-items:center;gap:28px;font-size:15px}
+.top nav a{color:inherit;text-decoration:none}
+.top nav a:hover{text-decoration:underline}
+.top nav .call{border:1px solid currentColor;padding:10px 18px;border-radius:2px}
+.top nav .call:hover{background:var(--foam);color:var(--ink);text-decoration:none;border-color:var(--foam)}
+.top.solid nav .call{background:var(--ink);color:var(--foam);border-color:var(--ink)}
+@media (max-width:900px){.top nav a:not(.call){display:none}}
+
+/* ---------- hero: one scene, four planes ---------- */
+.hero{position:relative;height:clamp(640px,92vh,900px);overflow:hidden;background:var(--deep);isolation:isolate}
+.plane{position:absolute;inset:0;will-change:transform}
+.plane img{width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.scrim{background:linear-gradient(98deg,rgba(8,24,40,.78) 0%,rgba(8,24,40,.5) 34%,rgba(8,24,40,0) 66%),linear-gradient(180deg,rgba(8,24,40,.55) 0%,rgba(8,24,40,0) 26%)}
+.hero-copy{display:flex;align-items:flex-start}
+.hero-copy .w{padding-top:clamp(128px,19vh,190px);display:flex;flex-direction:column;gap:26px;color:#DCE4EA}
+.hero-copy .byline{font:500 15px/1.4 var(--body);letter-spacing:.02em;color:var(--dawn)}
+.hero-copy .d1{color:var(--foam);font-size:clamp(40px,5.3vw,78px)}
+.hero-copy .d1 em{display:block}
+.hero-copy .lede{max-width:56ch;color:#E3E9EE;text-shadow:0 1px 18px rgba(8,24,40,.5)}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 30px}
+.cta-row .more{font:600 15px/1.2 var(--body);color:var(--foam)}
+.fore{pointer-events:none}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:20%;background:linear-gradient(180deg,rgba(12,32,51,0),var(--ink));pointer-events:none;z-index:6}
+@media (max-width:700px){
+  .hero{height:clamp(820px,100vh,900px);background:#22415a}
+  .plane img{position:absolute;left:0;bottom:0;height:56%;object-position:80% 50%}
+  .plane:first-child img{-webkit-mask-image:linear-gradient(180deg,transparent,#000 30%);mask-image:linear-gradient(180deg,transparent,#000 30%)}
+  .hero-copy .w{padding-top:108px;gap:20px}
+  .hero-copy .lede{font-size:16px;line-height:1.55}
+  .scrim{background:linear-gradient(180deg,rgba(8,24,40,.82) 0%,rgba(8,24,40,.55) 46%,rgba(8,24,40,0) 78%)}
+}
+
+/* ---------- intro ---------- */
+.intro{padding-top:clamp(40px,5vw,72px)}
+.intro-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(40px,7vw,104px);align-items:end}
+.intro p.big{font:400 clamp(24px,2.5vw,33px)/1.3 var(--display);color:var(--foam);letter-spacing:-.005em}
+.portrait{background:linear-gradient(160deg,#1A3B56,#0F2C44 60%,#0A1E31);aspect-ratio:4/5;display:flex;align-items:flex-end;position:relative;overflow:hidden}
+.portrait::before{content:"FA";position:absolute;inset:0;display:grid;place-items:center;font:400 clamp(90px,11vw,150px)/1 var(--display);color:rgba(235,221,194,.16);letter-spacing:.04em}
+.portrait .slot{position:absolute;top:14px;left:14px;font-size:12px;color:#9FB2C1;border:1px dashed #5F7C92;padding:4px 9px}
+.portrait figcaption{position:relative;width:100%;padding:22px 24px;background:linear-gradient(180deg,rgba(8,24,40,0),rgba(8,24,40,.85))}
+.portrait figcaption b{display:block;font:500 28px/1.15 var(--display);color:var(--foam)}
+.portrait figcaption span{font-size:14px;color:#B9C6D3}
+.creds{display:flex;flex-wrap:wrap;gap:8px 34px;font-size:14px;color:#9FB2C1;padding-top:6px}
+.creds b{font-weight:600;color:var(--foam)}
+.triggers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:clamp(56px,7vw,96px);border-top:1px solid #2A435A}
+.triggers li{padding:30px 34px 6px 0;display:flex;flex-direction:column;gap:12px}
+.triggers li+li{padding-left:34px;border-left:1px solid #2A435A}
+.triggers p{font:400 clamp(21px,1.9vw,25px)/1.3 var(--display);color:var(--foam)}
+@media (max-width:860px){
+  .intro-grid{grid-template-columns:1fr}
+  .portrait{max-width:340px}
+  .triggers{grid-template-columns:1fr}
+  .triggers li,.triggers li+li{padding:24px 0;border-left:0}
+  .triggers li+li{border-top:1px solid #2A435A}
+}
+
+/* ---------- press ---------- */
+.press-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(40px,7vw,104px);align-items:center}
+.outlets a{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:22px 0;border-top:1px solid var(--mist);text-decoration:none;color:var(--ink);font:500 clamp(28px,3vw,40px)/1.1 var(--display);transition:padding .25s,color .25s}
+.outlets li:last-child a{border-bottom:1px solid var(--mist)}
+.outlets a small{font:500 14px/1 var(--body);color:var(--tide)}
+.outlets a:hover{padding-left:12px;color:var(--tide)}
+@media (max-width:860px){.press-grid{grid-template-columns:1fr}}
+
+/* ---------- who ---------- */
+.who{background:var(--foam)}
+.stages{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:8px;padding-top:44px}
+.stages::before{content:"";position:absolute;left:0;right:0;top:10px;height:1px;background:linear-gradient(90deg,var(--mist),var(--tide) 50%,var(--ink))}
+.stage{position:relative;display:flex;flex-direction:column;gap:10px}
+.stage::before{content:"";position:absolute;top:-40px;left:0;width:13px;height:13px;border-radius:50%;background:var(--foam);border:2px solid var(--tide);transition:background .2s,transform .2s}
+.stage:hover::before{background:var(--tide);transform:scale(1.25)}
+.stage:nth-child(3)::before{background:var(--ink);border-color:var(--ink)}
+.stage h4{margin:0;font:500 27px/1.15 var(--display);color:var(--ink)}
+.stage p{font-size:16px}
+.two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(40px,6vw,88px);margin-top:clamp(40px,5vw,64px)}
+.aside{border-left:1px solid var(--mist);padding-left:clamp(24px,3vw,44px)}
+.ticks li{position:relative;padding:11px 0 11px 26px;border-top:1px solid var(--mist);font-size:16px}
+.ticks li::before{content:"";position:absolute;left:2px;top:22px;width:12px;height:1px;background:var(--tide)}
+@media (max-width:860px){
+  .stages{grid-template-columns:1fr;padding-top:0;padding-left:34px;gap:30px}
+  .stages::before{left:6px;right:auto;top:6px;bottom:6px;width:1px;height:auto;background:linear-gradient(180deg,var(--mist),var(--tide) 50%,var(--ink))}
+  .stage::before{top:8px;left:-34px}
+  .two{grid-template-columns:1fr}
+  .aside{border-left:0;padding-left:0;border-top:1px solid var(--mist);padding-top:32px}
+}
+
+/* ---------- withholding gap ---------- */
+.gap{background:#EAF1F4}
+.gap-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(40px,6vw,88px);align-items:start}
+.calc{background:var(--foam);padding:clamp(26px,3.4vw,44px);box-shadow:0 30px 60px -40px rgba(12,32,51,.45);display:flex;flex-direction:column;gap:28px}
+.field{display:flex;flex-direction:column;gap:10px}
+.field label,.field legend{font:600 14px/1.4 var(--body);color:var(--ink);padding:0}
+.field output{font:500 34px/1 var(--display);color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
+.rowb{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--tide) var(--p,30%),var(--mist) var(--p,30%))}
+input[type=range]::-moz-range-track{height:2px;background:var(--mist)}
+input[type=range]::-moz-range-progress{height:2px;background:var(--tide)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--foam);border:2px solid var(--tide);margin-top:-10px;box-shadow:0 2px 8px rgba(12,32,51,.25)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--foam);border:2px solid var(--tide)}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--mist)}
+.seg label{position:relative;text-align:center;font:600 15px/1 var(--body);color:var(--slate);padding:14px 4px;cursor:pointer;font-variant-numeric:tabular-nums}
+.seg label+label{border-left:1px solid var(--mist)}
+.seg input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.seg label:has(input:checked){background:var(--ink);color:var(--foam)}
+.seg label:has(input:focus-visible){outline:2px solid var(--tide);outline-offset:2px}
+.bar{display:flex;height:46px;background:var(--mist);overflow:hidden}
+.bar i{display:block;height:100%;transition:width .35s cubic-bezier(.2,.7,.2,1)}
+.bar .held{background:var(--tide)}
+.bar .short{background:repeating-linear-gradient(135deg,var(--ink) 0 6px,#1F3B55 6px 12px)}
+.readout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;border-top:1px solid var(--mist);padding-top:22px}
+.readout dt{font-size:13px;line-height:1.35;color:var(--slate);display:flex;gap:8px;align-items:flex-start}
+.readout dt::before{content:"";flex:none;width:10px;height:10px;margin-top:4px;background:var(--mist)}
+.readout .k-held dt::before{background:var(--tide)}
+.readout .k-short dt::before{background:var(--ink)}
+.readout dd{margin:6px 0 0;font:500 clamp(24px,2.4vw,32px)/1.1 var(--display);color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
+.readout .k-short dd{color:var(--tide)}
+@media (max-width:860px){.gap-grid{grid-template-columns:1fr}.readout{grid-template-columns:1fr 1fr}}
+
+/* ---------- fit ---------- */
+.fit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5vw,72px);margin-top:clamp(40px,5vw,60px)}
+.fit{border-top:2px solid var(--ink);padding-top:24px;display:flex;flex-direction:column;gap:18px}
+.fit.no{border-top-color:var(--mist)}
+.fit.no .d3{color:var(--slate)}
+.fit li{position:relative;padding:12px 0 12px 30px;border-top:1px solid var(--mist);font-size:16px}
+.fit li::before{content:"";position:absolute;left:2px;top:19px;width:14px;height:8px;border-left:1.5px solid var(--tide);border-bottom:1.5px solid var(--tide);transform:rotate(-45deg)}
+.fit.no li::before{border:0;height:1.5px;top:24px;background:#8FA1B0;transform:none}
+@media (max-width:760px){.fit-grid{grid-template-columns:1fr}}
+
+/* ---------- process ---------- */
+.process{background:var(--foam)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:clamp(40px,5vw,60px);counter-reset:s}
+.steps li{counter-increment:s;padding:0 28px 0 0;display:flex;flex-direction:column;gap:12px;position:relative}
+.steps li+li{padding-left:28px;border-left:1px solid var(--mist)}
+.steps li::before{content:counter(s);font:400 64px/.9 var(--display);color:var(--tide);font-variant-numeric:lining-nums}
+.steps p{font-size:15.5px}
+.leave{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--mist);border:1px solid var(--mist);margin-top:clamp(40px,5vw,60px)}
+.leave li{background:var(--paper);padding:20px 22px;font:500 21px/1.2 var(--display);color:var(--ink)}
+@media (max-width:900px){
+  .steps{grid-template-columns:1fr 1fr;row-gap:40px}
+  .steps li:nth-child(3){padding-left:0;border-left:0}
+  .leave{grid-template-columns:1fr 1fr}
+}
+@media (max-width:520px){.steps{grid-template-columns:1fr}.steps li+li{padding-left:0;border-left:0}}
+
+/* ---------- minimums ---------- */
+.mins{background:var(--tide);color:#E4EEF3}
+.mins .d2,.mins .fig{color:#fff}
+.mins .tag{color:#CFE3EC}
+.mins-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,88px);align-items:end}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.figs>div{padding:6px 0 6px clamp(20px,3vw,40px);border-left:1px solid rgba(255,255,255,.3);display:flex;flex-direction:column;gap:10px}
+.fig{font-size:clamp(60px,8vw,112px);line-height:.9;letter-spacing:-.03em;font-weight:400}
+.figs p:not(.fig){font-size:15.5px}
+@media (max-width:860px){.mins-grid{grid-template-columns:1fr}}
+@media (max-width:520px){.figs{grid-template-columns:1fr;gap:34px}}
+
+/* ---------- about ---------- */
+.quote{font:400 clamp(30px,4vw,54px)/1.14 var(--display);color:var(--ink);letter-spacing:-.015em;max-width:21ch;text-wrap:balance}
+.quote::before{content:"";display:block;width:56px;height:1px;background:var(--tide);margin-bottom:34px}
+.about-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(40px,7vw,104px);margin-top:clamp(56px,7vw,96px)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;border-top:1px solid var(--mist);padding-top:24px;margin-top:clamp(40px,5vw,60px)}
+.facts dt{font-size:13px;color:var(--tide);font-weight:600}
+.facts dd{margin:4px 0 0;font:500 22px/1.25 var(--display);color:var(--ink)}
+@media (max-width:860px){.about-grid{grid-template-columns:1fr}.facts{grid-template-columns:1fr}}
+
+/* ---------- questions ---------- */
+.faq{background:var(--foam)}
+.faq-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(40px,7vw,104px)}
+details{border-top:1px solid var(--mist)}
+details:last-of-type{border-bottom:1px solid var(--mist)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:22px 0;font:500 clamp(22px,2vw,26px)/1.2 var(--display);color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:300 26px/1 var(--body);color:var(--tide);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 40px 24px 0;font-size:16px;max-width:64ch}
+@media (max-width:860px){.faq-grid{grid-template-columns:1fr}}
+
+/* ---------- contact ---------- */
+.contact{position:relative;background:var(--deep);color:#C5D0DA;overflow:hidden;isolation:isolate}
+.contact .bg{position:absolute;inset:-12% 0;z-index:-2;will-change:transform}
+.contact .bg img{width:100%;height:100%;object-fit:cover;opacity:.9}
+.contact::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(95deg,rgba(8,24,40,.9) 0%,rgba(8,24,40,.62) 55%,rgba(8,24,40,.35) 100%)}
+.contact-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(40px,6vw,88px);align-items:end}
+.contact .d2{font-size:clamp(40px,5.6vw,80px)}
+.reach{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.reach .tel{font:400 clamp(30px,3vw,40px)/1 var(--display);color:var(--foam);text-decoration:none;font-variant-numeric:lining-nums}
+@media (max-width:860px){.contact-grid{grid-template-columns:1fr}}
+
+footer{background:var(--foam);padding:44px 0 56px;border-top:1px solid var(--mist)}
+footer .w{display:flex;flex-direction:column;gap:14px}
+footer p{font-size:13px;line-height:1.65;max-width:112ch}
+.draft{font-size:12px;color:#8A5A12;background:#FBF1DA;border:1px solid #E9D3A0;padding:8px 12px;align-self:flex-start}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .plane,.contact .bg{transform:none!important}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="w">
+    <a class="mark" href="#"><b>TIDEMARK</b><span>Financial Partners</span></a>
+    <nav aria-label="Main">
+      <a href="#">About us</a><a href="#">Services</a><a href="#">For advisors</a><a href="#">Articles</a><a href="#">Contact us</a>
+      <a class="call" href="#contact">Book a call</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="hero" aria-label="Introduction">
+  <div class="plane" data-depth=".34"><img src="img/hero-back.jpg" alt="" width="2400" height="1350"></div>
+  <div class="plane scrim" data-depth=".34"></div>
+  <div class="plane" data-depth=".2"><img src="img/hero-bluff.webp" alt="" width="2400" height="1350"></div>
+  <div class="plane hero-copy" data-depth=".46">
+    <div class="w">
+      <p class="byline">Frank Alvarez, Tidemark Financial Partners</p>
+      <h1 class="d1">Your equity changed the numbers. <em>Now the decisions matter.</em></h1>
+      <p class="lede">Much of my work today is with current and former employees of SpaceX, Tesla, and Anduril. They are paid in equity and they do not have time to decode it. That is my job: concentrated stock, private-company shares, tender offers, lockups, and life after liquidity.</p>
+      <div class="cta-row">
+        <a class="btn btn-light" href="#contact">Start with a 30-minute call</a>
+        <a class="more" href="#who">See who I work with</a>
+      </div>
+    </div>
+  </div>
+  <div class="plane fore" data-depth="-.07"><img src="img/hero-fore.webp" alt="" width="2400" height="1350"></div>
+</section>
+
+<section class="on-dark band intro">
+  <div class="w">
+    <div class="intro-grid">
+      <div class="stack" style="gap:28px">
+        <p class="big">I also advise engineers and families approaching retirement. Different chapters, same need for a coordinated plan built around what this wealth is meant to make possible.</p>
+        <p class="note">No pitch. Just a focused conversation about what changed and what needs a decision.</p>
+        <svg class="tideline" viewBox="0 0 600 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 C60 2 110 12 170 7 S290 3 350 8 470 12 600 5" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
+        <p class="note">Recently quoted in The New York Times and Bloomberg on the decisions SpaceX employees face. <a href="#press">See the coverage</a></p>
+        <p class="creds"><span><b>Fee-Only</b></span><span><b>Fiduciary</b></span><span><b>Independent</b></span><span>San Diego, in person or virtual</span><span>English and Spanish</span></p>
+      </div>
+      <figure class="portrait">
+        <span class="slot">Frank’s existing headshot goes here</span>
+        <figcaption><b>Frank Alvarez</b><span>Financial consultant, San Diego</span></figcaption>
+      </figure>
+    </div>
+    <ul class="triggers">
+      <li><span class="tag">This usually starts when</span><p>Your equity is now worth more than everything else you own combined.</p></li>
+      <li><span class="tag">A decision is approaching</span><p>A tender offer, an IPO, a lockup expiration, or your next vest has put a date on the decision.</p></li>
+      <li><span class="tag">The pieces need to connect</span><p>Your CPA, your spouse, and your brokerage account are each working from a different number.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="press">
+  <div class="w press-grid">
+    <div class="stack">
+      <span class="tag">In the press</span>
+      <h2 class="d2">Perspective shaped by the work, not the headline.</h2>
+      <p>Frank was recently quoted in The New York Times and Bloomberg on his work with SpaceX employees: sudden wealth, concentration, and life after liquidity. His commentary has also appeared in Yahoo Finance.</p>
+      <p class="note">Media appearances are not endorsements of advisory services.</p>
+    </div>
+    <ul class="outlets">
+      <li><a href="#">Bloomberg <small>Read the coverage</small></a></li>
+      <li><a href="#">The New York Times <small>Read the coverage</small></a></li>
+      <li><a href="#">Yahoo Finance <small>Read the coverage</small></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band who" id="who">
+  <div class="w">
+    <div class="stack head">
+      <span class="tag">Who I help</span>
+      <h2 class="d2">Two financial turning points. <em>One coordinated plan.</em></h2>
+      <p class="lede">Equity compensation is the work I lead with. Retirement planning for engineers is a longstanding part of the practice I continue to serve.</p>
+    </div>
+    <div class="two">
+      <div class="stack" style="gap:26px">
+        <span class="tag">Primary focus</span>
+        <h3 class="d3" style="font-size:clamp(28px,2.8vw,38px)">Equity-compensated professionals at high-growth companies</h3>
+        <p>For people whose grants, company stock, and upcoming liquidity decisions have become too consequential to manage one transaction at a time.</p>
+        <div class="stages">
+          <div class="stage"><h4>Still private</h4><p>Double-trigger RSUs, options with an expiration date, and a tender offer with a deadline on how much to sell.</p></div>
+          <div class="stage"><h4>Going public</h4><p>Years of RSUs settle at once, the tax withheld may fall well short of the tax owed, and the lockup decides when you can act.</p></div>
+          <div class="stage"><h4>Already public</h4><p>A vest every quarter, a trading window that opens and closes, and one stock that has become most of your net worth.</p></div>
+        </div>
+        <p class="note" style="max-width:74ch">Most of this work today is with current and former SpaceX, Tesla, and Anduril employees. The same questions now come from people at Anthropic and OpenAI, and the planning starts the same way: read the plan documents first.</p>
+      </div>
+      <div class="stack aside">
+        <span class="tag" style="color:var(--slate)">Established practice</span>
+        <h3 class="d3">Engineers nearing or living in retirement</h3>
+        <p style="font-size:16px">For families moving from accumulation to income who want every major election to support the life they built.</p>
+        <ul class="ticks"><li>Pension and retirement-date decisions</li><li>401(k) rollover coordination</li><li>Social Security and income planning</li><li>A plan both spouses can understand</li></ul>
+        <p class="note">Many longstanding clients spent their careers at engineering, technology, and aerospace firms across Southern California.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band gap" id="withholding">
+  <div class="w gap-grid">
+    <div class="stack">
+      <span class="tag">One number worth knowing before the vest</span>
+      <h2 class="d2">The tax withheld may fall well short of the tax owed.</h2>
+      <p>When RSUs vest, employers generally withhold federal income tax at a flat supplemental rate: 22%, or 37% on supplemental wages above $1 million in a year. If your income puts you in a higher bracket, the difference comes due when you file.</p>
+      <p>Move the two inputs to see the size of that gap. It is the first thing we check when a vest, an IPO, or a tender has a date on it.</p>
+      <p class="note">Illustration only, using federal income tax alone. It treats the whole vest as taxed at the bracket you select, assumes no other supplemental wages this year, and leaves out state tax, Social Security, Medicare, and any estimated payments. Your result will differ. This is not tax advice. Please consult your tax professional.</p>
+    </div>
+    <form class="calc" id="calc" aria-label="RSU withholding gap illustration">
+      <div class="field">
+        <div class="rowb"><label for="vest">Value of shares vesting this year</label><output id="vestOut" for="vest">$400,000</output></div>
+        <input type="range" id="vest" min="50000" max="3000000" step="25000" value="400000">
+      </div>
+      <fieldset class="field">
+        <legend>Your top federal bracket</legend>
+        <div class="seg">
+          <label><input type="radio" name="br" id="br24" value="24">24%</label>
+          <label><input type="radio" name="br" id="br32" value="32">32%</label>
+          <label><input type="radio" name="br" id="br35" value="35" checked>35%</label>
+          <label><input type="radio" name="br" id="br37" value="37">37%</label>
+        </div>
+      </fieldset>
+      <div class="bar" aria-hidden="true"><i class="held" id="barHeld"></i><i class="short" id="barShort"></i></div>
+      <dl class="readout">
+        <div class="k-held"><dt>Withheld at vest</dt><dd id="oHeld">$88,000</dd></div>
+        <div><dt>Federal tax at your bracket</dt><dd id="oOwed">$140,000</dd></div>
+        <div class="k-short"><dt id="gapLabel">Still due at filing</dt><dd id="oGap">$52,000</dd></div>
+      </dl>
+    </form>
+  </div>
+</section>
+
+<section class="band" id="fit">
+  <div class="w">
+    <div class="stack head">
+      <span class="tag">The honest filter</span>
+      <h2 class="d2">Selective by design.</h2>
+      <p class="lede">I keep my client list intentionally focused. This work depends on knowing your situation cold. It is not about dropping in for a transaction and disappearing after the deadline.</p>
+    </div>
+    <div class="fit-grid">
+      <div class="fit">
+        <span class="tag">Likely a strong fit</span>
+        <h3 class="d3">You want the full decision, not a hot take.</h3>
+        <ul><li>Your equity, pension, or portfolio is large enough that a mistake would be expensive.</li><li>You want decisions modeled, coordinated, and followed through, not a collection of tips.</li><li>You are willing to share the full picture and delegate meaningful work.</li><li>You think in years and decades, and want your spouse or family included in the plan.</li></ul>
+      </div>
+      <div class="fit no">
+        <span class="tag" style="color:var(--slate)">Probably not the right fit</span>
+        <h3 class="d3">You want an answer without the context.</h3>
+        <ul><li>You are looking for market predictions, trades, or a stock picker.</li><li>You want someone to validate a predetermined all-in position in one company.</li><li>You are shopping only for the lowest price before defining the problem.</li><li>You want advice without sharing the facts the advice depends on.</li></ul>
+      </div>
+    </div>
+    <p class="note" style="margin-top:36px">If I am not the right fit, I will say so on the first call. I will point you in a better direction when I can.</p>
+  </div>
+</section>
+
+<section class="band process" id="process">
+  <div class="w">
+    <div class="stack head">
+      <span class="tag">The client experience</span>
+      <h2 class="d2">You bring the context. <em>We build the decision map.</em></h2>
+      <p class="lede">You work with your advisor, backed by Tidemark’s planning, investment, and service team. The goal is simple: clear decisions, written priorities, and no important follow-through left floating.</p>
+    </div>
+    <ol class="steps">
+      <li><span class="tag">First conversation</span><h3 class="d3">Start with what changed</h3><p>We begin with your goals, priorities, and the decisions in front of you, and explore whether the relationship fits.</p></li>
+      <li><span class="tag">Get organized</span><h3 class="d3">See everything in one place</h3><p>Accounts, grant agreements, employer benefits, tax returns, insurance, and estate documents become one financial picture.</p></li>
+      <li><span class="tag">Build the plan</span><h3 class="d3">Compare the real paths</h3><p>We evaluate your choices across investments, taxes, risk, cash flow, retirement, and the people who depend on you.</p></li>
+      <li><span class="tag">Ongoing</span><h3 class="d3">Do the work and revisit it</h3><p>We turn the plan into a calendar and keep a regular meeting rhythm, so the next window finds us already oriented.</p></li>
+    </ol>
+    <ul class="leave" aria-label="Designed to leave you with">
+      <li>Clear decisions</li><li>Written priorities</li><li>A planning calendar</li><li>A team that follows through</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band mins" id="minimums">
+  <div class="w mins-grid">
+    <div class="stack">
+      <span class="tag">Minimums</span>
+      <h2 class="d2">Know the threshold before you make the call.</h2>
+      <p>These are the two typical entry points to work with me. Exact scope and fees are provided in writing before you decide whether to engage us.</p>
+    </div>
+    <div class="figs">
+      <div><span class="tag">Flat fee planning</span><p class="fig">$10,000</p><p>Minimum planning engagement.</p></div>
+      <div><span class="tag">Ongoing wealth management</span><p class="fig">$1M</p><p>Starts at $1 million. The fee is a percentage of assets under management and decreases as assets grow.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="about">
+  <div class="w">
+    <blockquote class="quote">“Nobody I work with needs their company explained to them. They need someone who has read the equity plan.”</blockquote>
+    <div class="about-grid">
+      <div class="stack">
+        <span class="tag">About Frank</span>
+        <h2 class="d2">The numbers matter because the life behind them matters more.</h2>
+      </div>
+      <div class="stack" style="gap:18px">
+        <p>I have always gravitated toward people who value facts, want to understand the tradeoffs, and do not need financial advice wrapped in theater. That made engineers a natural fit early in my career and led directly to the concentrated-stock and equity-compensation work I do today.</p>
+        <p>I am a husband to Melisa and dad to James. Becoming a father changed the way I think about wealth: less as a score, and more as time, flexibility, and the ability to care for the people you love.</p>
+        <p>Outside the office, I am usually cooking, traveling with my family, or planning the next trip to Italy.</p>
+      </div>
+    </div>
+    <dl class="facts">
+      <div><dt>Education</dt><dd>Economics, San Diego State University</dd></div>
+      <div><dt>Languages</dt><dd>English and Spanish</dd></div>
+      <div><dt>Home base</dt><dd>San Diego, California</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band faq" id="questions">
+  <div class="w faq-grid">
+    <div class="stack">
+      <span class="tag">Before the first call</span>
+      <h2 class="d2">Questions people ask first.</h2>
+    </div>
+    <div>
+      <details open>
+        <summary>I do not work at SpaceX, Tesla, or Anduril. Does this still apply to me?</summary>
+        <p>Often, yes. The same questions now come from people at Anthropic and OpenAI, and the planning starts the same way: read the plan documents first.</p>
+      </details>
+      <details>
+        <summary>What does it cost to work with you?</summary>
+        <p>There are two typical entry points. Flat fee planning has a $10,000 minimum engagement. Ongoing wealth management starts at $1 million, and the fee is a percentage of assets under management that decreases as assets grow. Exact scope and fees are provided in writing before you decide whether to engage us.</p>
+      </details>
+      <details>
+        <summary>Will you work with my CPA?</summary>
+        <p>Yes. Part of the job is getting your CPA, your spouse, and your accounts working from the same number. Tidemark does not provide tax or legal advice, so your CPA and attorney stay in their roles and we coordinate the plan with them.</p>
+      </details>
+      <details>
+        <summary>What happens on the first call?</summary>
+        <p>Thirty minutes, no pitch. Tell me what is coming up: a vest, a tender, a lockup date. We use the conversation to decide whether there is a real fit and what the next decision needs from us. If I am not the right fit, I will say so.</p>
+      </details>
+      <details>
+        <summary>Do I need to be in San Diego?</summary>
+        <p>No. I am based in San Diego and meet in person or virtually, in English or Spanish.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="bg" data-drift=".12"><img src="img/tideline.jpg" alt="" width="2000" height="1125"></div>
+  <div class="w contact-grid on-dark" style="background:none">
+    <div class="stack">
+      <span class="tag">A useful first step</span>
+      <h2 class="d2">Planning works best <em>before the deadline.</em></h2>
+      <p class="lede" style="color:#D5DEE6">Tell me what is coming up: a vest, a tender, a lockup date. We will use the first conversation to decide whether there is a real fit and what the next decision needs from us.</p>
+    </div>
+    <div class="reach">
+      <a class="btn btn-light" href="#">Book a 30-minute intro call</a>
+      <a class="tel" href="tel:8589258000">858.925.8000</a>
+      <p class="note" style="color:#B9C6D3">San Diego, in person or virtual</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="w">
+    <p class="draft">Draft for compliance review. Not approved for public use.</p>
+    <p>Investment advice offered through Tidemark LLC, an SEC-registered investment adviser. Registration does not imply a particular level of skill or training. Information on this page is for educational purposes and is not individualized investment, tax, or legal advice. Advisory services are provided only under a written agreement. Investing involves risk, including the possible loss of principal.</p>
+    <p>Frank Alvarez and Tidemark Financial Partners are independent of and are not affiliated with, sponsored by, or endorsed by SpaceX, Tesla, Anduril, Anthropic, OpenAI, Bloomberg, The New York Times, Yahoo Finance, or any other company or publication referenced on this page.</p>
+    <p>Landscape photography on this page is illustrative and was created with AI image tools. It does not depict a specific location, client, or outcome.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var top = document.getElementById('top'), hero = document.getElementById('hero');
+  var planes = [].slice.call(hero.querySelectorAll('.plane'));
+  var drift = document.querySelector('[data-drift]'), contact = document.getElementById('contact');
+  var copy = hero.querySelector('.hero-copy');
+  var ticking = false;
+  function frame(){
+    ticking = false;
+    var y = window.scrollY || 0, hh = hero.offsetHeight;
+    top.classList.toggle('solid', y > hh - 90);
+    if (reduce) return;
+    if (y < hh + 40) {
+      for (var i = 0; i < planes.length; i++) {
+        var d = parseFloat(planes[i].getAttribute('data-depth'));
+        planes[i].style.transform = 'translate3d(0,' + (y * d).toFixed(1) + 'px,0)';
+        if (planes[i] === copy) copy.style.opacity = Math.max(0, 1 - y / (hh * .5)).toFixed(3);
+      }
+    }
+    if (drift) {
+      var r = contact.getBoundingClientRect(), vh = window.innerHeight;
+      if (r.top < vh && r.bottom > 0) {
+        var t = (r.top - vh) / (vh + r.height);           /* -1 .. 0 while passing */
+        drift.style.transform = 'translate3d(0,' + ((t + .5) * r.height * parseFloat(drift.getAttribute('data-drift'))).toFixed(1) + 'px,0)';
+      }
+    }
+  }
+  function onScroll(){ if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  frame();
+
+  /* withholding gap illustration: flat supplemental withholding vs. the selected bracket */
+  var vest = document.getElementById('vest'), form = document.getElementById('calc');
+  var usd = function(n){ return '$' + Math.round(n).toLocaleString('en-US'); };
+  function calc(){
+    var v = +vest.value;
+    var br = +form.querySelector('input[name=br]:checked').value / 100;
+    var held = 0.22 * Math.min(v, 1e6) + 0.37 * Math.max(v - 1e6, 0);
+    var owed = v * br, gap = owed - held;
+    document.getElementById('vestOut').textContent = usd(v);
+    document.getElementById('oHeld').textContent = usd(held);
+    document.getElementById('oOwed').textContent = usd(owed);
+    document.getElementById('oGap').textContent = usd(Math.abs(gap));
+    document.getElementById('gapLabel').textContent = gap >= 0 ? 'Still due at filing' : 'Withheld above your bracket';
+    var base = Math.max(owed, held);
+    document.getElementById('barHeld').style.width = (Math.min(held, owed) / base * 100) + '%';
+    document.getElementById('barShort').style.width = (Math.abs(gap) / base * 100) + '%';
+    document.getElementById('barShort').style.opacity = gap >= 0 ? 1 : .35;
+    vest.style.setProperty('--p', ((v - vest.min) / (vest.max - vest.min) * 100) + '%');
+  }
+  form.addEventListener('input', calc);
+  form.addEventListener('submit', function(e){ e.preventDefault(); });
+  calc();
+})();
+</script>
+</body>
+</html>
