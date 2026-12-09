@@ -1,0 +1,127 @@
+/* Scroll system shared by the home and profession pages. Everything is complete at rest; scroll only adds motion. */
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var narrow = window.matchMedia('(max-width: 980px)');
+  var root = document.documentElement, top = document.getElementById('top');
+  var lead = document.querySelector('[data-lead]');            /* the dark opening block the header sits over */
+  var track = document.getElementById('track'), hero = document.getElementById('hero'), c1 = document.getElementById('c1');
+  var clamp = function(x){ return x < 0 ? 0 : x > 1 ? 1 : x; };
+  var ss = function(a, b, x){ x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* statements whose words light up in order */
+  var says = [].map.call(document.querySelectorAll('[data-words]'), function(p){
+    var parts = p.textContent.trim().split(/\s+/), words = []; p.textContent = '';
+    parts.forEach(function(t, i){
+      var s = document.createElement('span'); s.className = 'wd'; s.textContent = t;
+      p.appendChild(s); if (i < parts.length - 1) p.appendChild(document.createTextNode(' ')); words.push(s);
+    });
+    return {el:p, words:words};
+  });
+  var progEls = [].slice.call(document.querySelectorAll('[data-prog]'));
+
+  /* the year: a cursor that moves one month at a time */
+  var yr = $('yr'), yrTrack = $('yrTrack'), yrPanel = $('yrPanel'), yrGrid = $('yrGrid'), month = -1;
+  var caps = yr ? [].slice.call(yr.querySelectorAll('.yr-caps li')) : [];
+  var heads = yr ? [].slice.call(yr.querySelectorAll('.yr-row.mo b')) : [];
+  var rows = yr ? [].map.call(yr.querySelectorAll('.yr-row:not(.mo)'), function(r){ return r.querySelectorAll('i'); }) : [];
+  function setMonth(m){
+    if (m === month) return; month = m;
+    yrGrid.style.setProperty('--m', m);
+    caps.forEach(function(c, i){ c.classList.toggle('cur', i === m); });
+    heads.forEach(function(h, i){ h.classList.toggle('cur', i === m); });
+    rows.forEach(function(cells){ for (var i = 0; i < cells.length; i++) cells[i].classList.toggle('past', i < m); });
+  }
+
+  var cur = 0, target = 0, raf = 0;
+  function measure(){
+    var vh = window.innerHeight, y = window.scrollY || 0;
+    if (lead) top.classList.toggle('solid', y > lead.offsetHeight - 80);
+    root.style.setProperty('--page', (y / Math.max(1, root.scrollHeight - vh)).toFixed(4));
+    if (reduce) return;
+    if (track) { var span = track.offsetHeight - hero.offsetHeight; target = span > 0 ? clamp(y / span) : 0; }
+
+    if (yr) {
+      var host = narrow.matches ? yrTrack : yr, r0 = host.getBoundingClientRect();
+      var pinH = narrow.matches ? yrPanel.offsetHeight : vh, off = narrow.matches ? 64 : 0;
+      setMonth(Math.min(11, Math.floor(clamp((off - r0.top) / Math.max(1, r0.height - pinH)) * 12.6)));
+    }
+
+    says.forEach(function(s){
+      var mr = s.el.getBoundingClientRect();
+      var n = Math.round(clamp((vh * .84 - mr.top) / (mr.height + vh * .16)) * s.words.length);
+      for (var i = 0; i < s.words.length; i++) s.words[i].classList.toggle('lit', i < n);
+    });
+
+    progEls.forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > vh + 200) return;
+      var v = el.getAttribute('data-prog') === 'draw'
+        ? clamp((vh * .84 - r.top) / (r.height + vh * .12))
+        : clamp((vh - r.top) / (vh + r.height));
+      el.style.setProperty('--v', v.toFixed(4));
+      var sel = el.getAttribute('data-steps');
+      if (sel) { var kids = el.querySelectorAll(sel); for (var k = 0; k < kids.length; k++) kids[k].classList.toggle('on', v > (k + .12) / kids.length); }
+    });
+  }
+  function paint(){
+    raf = 0;
+    cur += (target - cur) * .11;                       /* eased, so the planes glide instead of stepping */
+    if (Math.abs(target - cur) < .0004) cur = target; else raf = requestAnimationFrame(paint);
+    var s = hero.style, a = ss(.04, .4, cur);
+    s.setProperty('--p', cur.toFixed(4));
+    s.setProperty('--sun', ss(.14, .66, cur).toFixed(4));
+    s.setProperty('--c1', a.toFixed(4));
+    s.setProperty('--c2', ss(.48, .78, cur).toFixed(4));
+    s.setProperty('--end', ss(.9, 1, cur).toFixed(4));
+    c1.style.pointerEvents = a > .6 ? 'none' : '';
+  }
+  function onScroll(){ measure(); if (hero && !reduce && !raf) raf = requestAnimationFrame(paint); }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  if (yr) setMonth(0);
+  onScroll();
+
+  /* figures count up once, the first time they are seen */
+  if (!reduce && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if (!e.isIntersecting) return; io.unobserve(e.target);
+        var el = e.target, end = +el.getAttribute('data-count'), pre = el.getAttribute('data-pre') || '', suf = el.getAttribute('data-suf') || '', t0 = performance.now();
+        (function tick(t){
+          var k = clamp((t - t0) / 1200), v = end * (1 - Math.pow(1 - k, 3));
+          el.textContent = pre + Math.round(v).toLocaleString('en-US') + suf;
+          if (k < 1) requestAnimationFrame(tick);
+        })(t0);
+      });
+    }, {threshold:.6});
+    [].forEach.call(document.querySelectorAll('[data-count]'), function(el){ io.observe(el); });
+  }
+
+  /* engineers: lump sum against the same monthly amount, at an assumed return */
+  var model = $('model');
+  if (model) {
+    var L = $('mL'), M = $('mM'), R = $('mR'), A0 = 62, A1 = 100, N = (A1 - A0) * 12;
+    var X0 = 44, X1 = 548, Y0 = 16, Y1 = 196;
+    var usd = function(n){ return '$' + Math.round(n).toLocaleString('en-US'); };
+    var bal = function(l, m, r, k){ var i = Math.pow(1 + r, 1 / 12) - 1; if (Math.abs(i) < 1e-9) return l - m * k; var g = Math.pow(1 + i, k); return l * g - m * (g - 1) / i; };
+    function calc(){
+      var l = +L.value, m = +M.value, r = +R.value / 100, pts = [], end = N, top = l;
+      for (var k = 0; k <= N; k += 3) { var b = bal(l, m, r, k); if (b <= 0) { end = k - 3 + 3 * bal(l, m, r, k - 3) / (bal(l, m, r, k - 3) - b); pts.push([end, 0]); break; } pts.push([k, b]); if (b > top) top = b; }
+      var x = function(k){ return X0 + (X1 - X0) * k / N; }, yv = function(b){ return Y1 - (Y1 - Y0) * b / top; };
+      var d = pts.map(function(p, i){ return (i ? 'L' : 'M') + x(p[0]).toFixed(1) + ' ' + yv(p[1]).toFixed(1); }).join('');
+      $('mLine').setAttribute('d', d);
+      $('mArea').setAttribute('d', d + 'L' + x(pts[pts.length - 1][0]).toFixed(1) + ' ' + Y1 + 'L' + X0 + ' ' + Y1 + 'Z');
+      var lasts = end < N, age = A0 + end / 12;
+      $('mDot').setAttribute('cx', x(end).toFixed(1)); $('mDot').setAttribute('cy', lasts ? Y1 : yv(pts[pts.length - 1][1]).toFixed(1));
+      $('mTop').textContent = usd(top);
+      $('mAge').textContent = lasts ? 'Age ' + Math.floor(age) : 'Past 100';
+      var lo = -.05, hi = .4, need;                    /* return at which the lump sum reaches exactly zero at 95 */
+      if (bal(l, m, hi, 396) < 0) need = null; else { for (var j = 0; j < 50; j++) { var mid = (lo + hi) / 2; if (bal(l, m, mid, 396) > 0) hi = mid; else lo = mid; } need = hi; }
+      $('mNeed').textContent = need === null ? 'Above 40%' : (need * 100).toFixed(1) + '% a year';
+      $('mLOut').textContent = usd(l); $('mMOut').textContent = usd(m); $('mROut').textContent = (+R.value).toFixed(2).replace(/0$/, '') + '%';
+      [L, M, R].forEach(function(el){ el.style.setProperty('--f', ((el.value - el.min) / (el.max - el.min) * 100) + '%'); });
+    }
+    model.addEventListener('input', calc); model.addEventListener('submit', function(e){ e.preventDefault(); }); calc();
+  }
+})();

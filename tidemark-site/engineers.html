@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidemark Engineers Page</title>
+<meta name="claude:search" content="Draft Tidemark Financial Partners page for engineers with RSUs and a pension: an interactive lump sum against monthly income illustration with adjustable assumptions, the questions engineers bring to a first call, four common gaps, and a hypothetical case study about a one-time pension election.">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="meter" aria-hidden="true"></div>
+<header class="top" id="top">
+  <div class="w">
+    <a class="mark" href="index.html" aria-label="Tidemark Financial Partners home">
+      <img class="lt" src="img/logo-light.png" alt="Tidemark Financial Partners" width="900" height="144">
+      <img class="dk" src="img/logo.png" alt="" width="900" height="144">
+    </a>
+    <nav aria-label="Main"><a href="equity.html">Equity compensation</a><a href="biotech.html">Biotech executives</a><a href="engineers.html" aria-current="page">Engineers</a><a href="index.html#about">About us</a><a href="frank.html">Meet Frank</a><a class="call" href="#contact">Book a call</a></nav>
+  </div>
+</header>
+<main>
+<section class="eh" data-lead>
+  <div class="w">
+    <div class="stack">
+      <p class="tag">Financial planning and strategy for engineers</p>
+      <h1 class="d1 two-line">You check the assumptions. <em>So do we.</em></h1>
+      <p class="lede">Salary, RSUs, a 401(k) with company stock in it, and a pension. Four systems on one employer, and a single point of failure that most plans never draw. We show the inputs, state the assumptions, and let you change one to see what moves.</p>
+      <div class="cta-row"><a class="btn btn-light" href="#contact">Book a 30-minute call</a><a class="more" href="#cases">Read a case study</a></div>
+    </div>
+    <form class="model" id="model" aria-label="Lump sum against monthly income, illustration">
+      <h2>Lump sum or monthly income: move an input.</h2>
+      <div class="ins">
+        <div class="field"><div class="rowb"><label for="mL">Lump sum offered</label><output id="mLOut" for="mL">$850,000</output></div><input type="range" id="mL" min="300000" max="2000000" step="10000" value="850000"></div>
+        <div class="field"><div class="rowb"><label for="mM">Monthly pension</label><output id="mMOut" for="mM">$4,800</output></div><input type="range" id="mM" min="1500" max="9000" step="50" value="4800"></div>
+        <div class="field"><div class="rowb"><label for="mR">Assumed return</label><output id="mROut" for="mR">5%</output></div><input type="range" id="mR" min="0" max="9" step="0.25" value="5"></div>
+      </div>
+      <svg class="chart" viewBox="0 0 560 222" role="img" aria-label="Lump sum balance by age if the same monthly amount is withdrawn from it">
+        <line class="ax" x1="44" y1="196" x2="548" y2="196"/><line class="ax" x1="44" y1="16" x2="44" y2="196"/>
+        <path class="area" id="mArea" d=""/><path class="bal" id="mLine" d=""/>
+        <line class="life" x1="44" y1="208" x2="548" y2="208"/>
+        <circle class="dot" id="mDot" r="5" cx="44" cy="196"/>
+        <text x="44" y="12" id="mTop">$850,000</text>
+        <text x="44" y="221">62</text><text x="176" y="221" text-anchor="middle">72</text><text x="309" y="221" text-anchor="middle">82</text><text x="442" y="221" text-anchor="middle">92</text><text x="548" y="221" text-anchor="end">100</text>
+        <text x="548" y="204" text-anchor="end" style="fill:#EBDDC2">Monthly pension: paid for life</text>
+      </svg>
+      <dl>
+        <div><dt>The lump sum pays that monthly amount until</dt><dd id="mAge">Age 88</dd></div>
+        <div><dt>Return the lump sum needs to reach age 95</dt><dd class="b" id="mNeed">5.9% a year</dd></div>
+      </dl>
+      <p class="note">An illustration, not a recommendation to elect either form. It assumes withdrawals equal to the monthly pension starting at 62 and a constant return every year, with no taxes, fees, inflation, cost-of-living adjustment or survivor benefit. Actual returns vary and losses are possible. Your plan’s terms and your own figures control.</p>
+    </form>
+  </div>
+</section>
+
+<div class="trust"><div class="w"><b>Fee-Only · Fiduciary · Independent</b><span>Scope and fees in writing before you decide.</span><span>We do not disclose who our clients are.</span></div></div>
+
+<section class="band" style="padding-block:clamp(56px,6vw,88px)"><div class="w"><ul class="tri"><li><h2>Our process</h2><p>We collect the vesting schedule, the pension estimate with every payment option, the 401(k) statement, and your Social Security record. Then we show you the model, inputs first.</p><a class="more" href="#process">About our process</a></li><li><h2>Our specialty</h2><p>Planning for engineers is a core specialty of this firm: RSUs and stock plans during your career, then the pension, 401(k), and Social Security elections that come with leaving it.</p><a class="more" href="#contact">Book a call</a></li><li><h2>Services</h2><p>Pension election modeling, selling plans for RSUs and company stock, a year-by-year retirement income map, and investment management, with your CPA in the loop.</p><a class="more" href="#gaps">What often gets missed</a></li></ul></div></section>
+
+<section class="band foam" id="why">
+  <div class="w">
+    <div class="stack head"><p class="tag">Why engineers in San Diego choose Tidemark</p><h2 class="d2">The elections you make once, and the ones you can revisit.</h2><p class="lede">These are the questions engineers bring to a first call, whether retirement is twenty years out or two. If two or more are yours, you are who this practice is built for.</p></div>
+    <ul class="qs" data-prog="draw" data-steps="li"><li>Lump sum or annuity, and which survivor option leaves my spouse whole?</li><li>The plan resets its lump-sum interest rates once a year. Do I retire before the reset or after?</li><li>There is company stock in my 401(k) with a low cost basis. Is NUA worth it, or do I roll everything over?</li><li>RSUs vest every quarter. Is holding them any different from buying the stock with my bonus?</li><li>If I retire at 60, what covers health insurance until Medicare at 65?</li><li>There is a voluntary separation offer on the table. What is it worth against two more years of vesting and accrual?</li></ul>
+  </div>
+</section>
+
+<section class="band tint" id="gaps">
+  <div class="w">
+    <div class="stack head"><p class="tag">What often gets missed</p><h2 class="d2">Four things we often find in a first review.</h2></div>
+    <div class="gaps"><article class="gap"><h3>One employer is a single point of failure</h3><p>Salary, unvested RSUs, company stock in the 401(k), and the pension all depend on the same company. Most people have never added the four together as one exposure.</p><p class="help"><b>How we help:</b> We total it, show it as a share of your net worth, and set a limit you can defend.</p></article><article class="gap"><h3>RSUs are kept by default</h3><p>Each vest is taxed as wages at that day’s price, usually with a flat 22% withheld. Keeping the shares is the same decision as taking a cash bonus and buying the stock with it. It only feels different because nobody asked.</p><p class="help"><b>How we help:</b> We write a rule for each vest: what to sell, what to keep, what to reserve for tax.</p></article><article class="gap"><h3>The pension estimate is taken at face value</h3><p>A lump sum is a present value at the plan’s interest rates, and many plans reset those once a year. When rates rise, next year’s lump sum is smaller for the same benefit. The default survivor option is a starting point, not a recommendation.</p><p class="help"><b>How we help:</b> We model the lump sum against monthly income under each survivor option, and on both sides of the reset date.</p></article><article class="gap"><h3>Company stock is rolled over without a second look</h3><p>Low-basis company stock in a 401(k) may qualify for net unrealized appreciation treatment, where the growth is taxed at capital-gains rates instead of as ordinary income. A routine rollover to an IRA gives that up for good.</p><p class="help"><b>How we help:</b> We check the basis and run both paths before anything moves.</p></article></div>
+    <div class="prompt"><p>Not sure which of these apply to you? Bring your vesting statement or pension estimate to the first call and we will go through them together.</p><a class="btn btn-ink" href="#contact">Book a 30-minute call</a></div>
+  </div>
+</section>
+
+<section class="scene" data-prog aria-label="A line of text over a long bridge at first light">
+  <div class="plane sky" aria-hidden="true"><img src="img/eng-back.jpg" alt="" width="2400" height="1350"></div>
+  <div class="plane shade" aria-hidden="true"></div>
+  <div class="plane q"><div class="w"><p class="quote">You would not sign off on a design without seeing the loads. <em>A one-time election deserves the same review.</em></p></div></div>
+  <div class="plane land" aria-hidden="true"><img src="img/eng-fore.webp" alt="" width="2400" height="1350"></div>
+</section>
+
+<section class="band foam" id="process">
+  <div class="w">
+    <div class="stack head"><p class="tag">What working with us looks like</p><h2 class="d2">Every assumption is on the page where you can argue with it.</h2></div>
+    <ol class="steps" data-prog="draw" data-steps="li"><li><h3 class="d3">A 30-minute first call</h3><p>What changed, what is coming, and whether we are the right fit. No pitch.</p></li><li><h3 class="d3">We gather the documents</h3><p>Grant and vesting statements, pension estimates, 401(k) statements, and Social Security records.</p></li><li><h3 class="d3">We show the math</h3><p>Returns, inflation, lifespans, and spending are listed. Change one and see what moves.</p></li><li><h3 class="d3">You decide in order</h3><p>A dated list of what to sell, elect, and claim, written so both spouses can read it.</p></li></ol>
+  </div>
+</section>
+
+<section class="band" id="cases"><div class="w"><div class="stack head"><p class="tag">Recent case studies, hypothetical</p><h2 class="d2">Carl’s one-time election</h2><p class="lede">Carl is 59 and a senior engineer with 31 years at a large San Diego employer.</p></div>
+    <div class="clock" data-prog="draw" data-steps="li" style="--n:4"><ol><li><b>59</b>Today. Vested RSUs never sold, company stock in the 401(k), a pension estimate in hand.</li><li><b>62</b>The earliest retirement date they modeled, and the first year Social Security can start.</li><li><b>65</b>Medicare begins. Any earlier date needs a plan for health coverage.</li><li><b>67</b>Full retirement age for Social Security. Linda is 65.</li></ol></div>
+    <div class="story"><div><h3>The situation</h3><p>Carl assumed he had to work until 65. His pension offers a lump sum or monthly income with several survivor options. His wife, Linda, is 57. Part of his 401(k) is in company stock, and he holds vested RSUs he has never sold.</p></div><div><h3>Why it was hard</h3><p>The pension election is generally permanent. A higher monthly check for Carl could mean less income for Linda if he dies first. Retiring before 65 leaves a gap in health coverage before Medicare.</p></div><div><h3>What we modeled</h3><p>Lump sum against monthly income across different lifespans and return assumptions. Linda’s income under each survivor option. Retirement at 62, 63, and 65. How much company stock to sell before he retires.</p></div><div><h3>What they left with</h3><p>A pension election both of them could explain. A range of retirement dates, with the assumptions that would need to hold for each. A year-by-year map of where income comes from.</p></div></div><div class="tblwrap"><table class="tbl"><caption>The election Carl was choosing between</caption>
+<thead><tr><th></th><th scope="col">Lump sum</th><th scope="col">Monthly income</th></tr></thead><tbody>
+<tr><th scope="row">Who carries the investment risk</th><td>You</td><td>The plan</td></tr>
+<tr><th scope="row">Income for life</th><td>Depends on returns and spending</td><td>Yes, under the option you elect</td></tr>
+<tr><th scope="row">Income for a surviving spouse</th><td>What remains in the account</td><td>Set by the survivor option</td></tr>
+<tr><th scope="row">Moves with interest rates before you elect</th><td>Usually</td><td>Usually not</td></tr>
+<tr><th scope="row">Can be changed later</th><td>Generally no</td><td>Generally no</td></tr>
+</tbody></table></div><p class="note" style="margin-top:12px">A general comparison of the pension election. Your plan’s own terms control.</p><p class="fine">These hypothetical situations are based on real-life examples. Names and circumstances have been changed. They are for general information only, not individual advice or recommendations, and they are not a promise of any outcome. Consult your advisor about strategies appropriate for you.</p></div></section>
+
+<section class="contact band" id="contact" data-prog>
+  <div class="bg" aria-hidden="true"><img src="img/tideline.jpg" alt="" width="2000" height="1125"></div>
+  <div class="w contact-grid on-dark" style="background:none">
+    <div class="stack">
+      <h2 class="d2 two-line">The election is permanent. <em>The modeling should come first.</em></h2>
+      <p class="lede">Bring your latest vesting statement or pension estimate. The first call is 30 minutes.</p>
+    </div>
+    <div class="reach">
+      <a class="btn btn-light" href="https://www.tidemarkfp.com/" target="_blank" rel="noopener">Book a 30-minute call</a>
+      <p class="tel">888.791.0197</p>
+      <p class="note">San Diego. In person or virtual.</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="band" style="padding-block:clamp(56px,6vw,88px)"><div class="w stack"><p class="tag">Latest articles</p><ul class="reads"><li>Managing your retirement budget</li><li>Optimization tips for your RMDs</li></ul><p class="note">Article links carry over from the current site.</p></div></section>
+</main>
+<footer>
+  <div class="w">
+    <p class="draft">Draft for compliance review. Not approved for public use.</p>
+    <p>Investment advice offered through Tidemark LLC, an SEC-registered investment adviser. Registration does not imply a particular level of skill or training. Information on this page is for educational purposes and is not individualized investment, tax, or legal advice. Tidemark does not provide legal or tax advice; please consult your attorney or tax professional about your own situation. Advisory services are provided only under a written agreement. Investing involves risk, including the possible loss of principal.</p>
+    
+    <p>Landscape imagery on this page is illustrative and was created with AI image tools. It does not depict a specific location, company, event, client, or outcome.</p>
+    <p>Form ADV Part 2A and Form CRS are available at tidemarkfp.com and adviserinfo.sec.gov.</p>
+    <p class="pages"><a href="index.html">Home</a><a href="equity.html">Equity compensation</a><a href="biotech.html">Biotech executives</a><a href="engineers.html">Engineers</a><a href="frank.html">Advisor page: Frank Alvarez</a></p>
+  </div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>
