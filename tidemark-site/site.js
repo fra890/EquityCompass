@@ -125,3 +125,36 @@
     model.addEventListener('input', calc); model.addEventListener('submit', function(e){ e.preventDefault(); }); calc();
   }
 })();
+
+/* advisor pages: two equity illustrations */
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var usd = function(n){ return '$' + Math.round(n).toLocaleString('en-US'); };
+  function fill(r){ r.style.setProperty('--f', ((r.value - r.min) / (r.max - r.min) * 100) + '%'); }
+  var rsu = $('rsuCalc'), iso = $('isoCalc');
+  if (rsu) {
+    var vest = $('vest');
+    var calcRsu = function(){
+      var v = +vest.value, br = +rsu.querySelector('input[name=br]:checked').value / 100;
+      var held = .22 * Math.min(v, 1e6) + .37 * Math.max(v - 1e6, 0), owed = v * br, gap = owed - held, base = Math.max(owed, held);
+      $('vestOut').textContent = usd(v); $('oHeld').textContent = usd(held); $('oGap').textContent = usd(Math.abs(gap));
+      $('gapLabel').textContent = gap >= 0 ? 'Still due at filing' : 'Withheld above your bracket';
+      $('barHeld').style.width = (Math.min(held, owed) / base * 100) + '%';
+      $('barShort').style.width = (Math.abs(gap) / base * 100) + '%';
+      $('barShort').style.opacity = gap >= 0 ? 1 : .35;
+      fill(vest);
+    };
+    rsu.addEventListener('input', calcRsu); rsu.addEventListener('submit', function(e){ e.preventDefault(); }); calcRsu();
+  }
+  if (iso) {
+    var isoN = $('isoN'), isoK = $('isoK'), isoV = $('isoV');
+    var calcIso = function(){
+      var n = +isoN.value, k = +isoK.value, v = +isoV.value, cost = n * k, spread = n * Math.max(v - k, 0), tot = Math.max(cost + spread, 1);
+      $('isoNOut').textContent = n.toLocaleString('en-US'); $('isoKOut').textContent = '$' + k.toFixed(2); $('isoVOut').textContent = '$' + v;
+      $('isoCost').textContent = usd(cost); $('isoSpread').textContent = usd(spread);
+      $('isoBarA').style.width = (cost / tot * 100) + '%'; $('isoBarB').style.width = (spread / tot * 100) + '%';
+      [isoN, isoK, isoV].forEach(fill);
+    };
+    iso.addEventListener('input', calcIso); iso.addEventListener('submit', function(e){ e.preventDefault(); }); calcIso();
+  }
+})();

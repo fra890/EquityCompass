@@ -22,16 +22,18 @@ def head(title, search):
 <div class="meter" aria-hidden="true"></div>
 """
 
-def header(current):
+def header(current, nav=None, call=None):
     items = [("equity.html","Equity compensation"),("biotech.html","Biotech executives"),("engineers.html","Engineers"),("team.html","Our team"),("process.html","Process and fees"),("advisors.html","For advisors")]
+    if nav: items = nav
     nav = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h==current else ""}>{t}</a>' for h,t in items)
+    cta = f'<a class="call" href="{call}" target="_blank" rel="noopener">Book a call</a>' if call else '<a class="call" href="#contact">Book a call</a>'
     return f"""<header class="top" id="top">
   <div class="w">
     <a class="mark" href="index.html" aria-label="Tidemark Financial Partners home">
       <img class="lt" src="img/logo-light.png" alt="Tidemark Financial Partners" width="900" height="144">
       <img class="dk" src="img/logo.png" alt="" width="900" height="144">
     </a>
-    <nav aria-label="Main">{nav}<a class="call" href="#contact">Book a call</a></nav>
+    <nav aria-label="Main">{nav}{cta}</nav>
   </div>
 </header>
 """
@@ -539,7 +541,7 @@ TEAM = [
       works=["RSUs, ISOs, and the alternative minimum tax","Tender offers and lockups at private companies","Engineers: pensions, 401(k)s, and retirement dates"],
       bio=["Frank likes math and detail, which is why he works with people who want to see the numbers behind a recommendation. He earned his degree in economics at San Diego State and works in English and Spanish.",
            "He volunteers with his church’s ministry for the homeless."],
-      pages=[("frank.html","Frank’s longer page on equity compensation"),("equity.html","Equity compensation"),("engineers.html","Engineers")]),
+      pages=[("equity.html","Equity compensation"),("engineers.html","Engineers")]),
  dict(slug="jared-redfield", img="jared", name="Jared Redfield", creds="", title="Financial Consultant", ext="106", book="https://go.oncehub.com/JaredRedfield", lic="4058183",
       focus="Tech employees and new wealth",
       line="Jared works with tech employees and their families, where benefits are complicated and net worth can move quickly.",
@@ -606,7 +608,7 @@ def team():
 </main>
 """ + footer()
 
-def advisor(p):
+def advisor_short(p):
     f = first(p)
     book = p["book"] or CONTACT_URL
     side = f'<figure class="portrait"><img src="img/team/{p["img"]}.jpg" alt="{p["name"]}" width="600" height="800"></figure>'
@@ -644,6 +646,331 @@ def advisor(p):
 {contact(f'Talk with {f}. <em>A first call, no pitch.</em>', 'Bring your questions. You will leave knowing whether we are the right fit.', f'Book a call with {f}', book, phone(p))}
 </main>
 """ + footer()
+
+# ------------------------------------------------------------------ long advisor page: one template, every advisor
+# Sections marked STANDARD are the same on every advisor page. Everything else comes from the advisor's own entry in PAGE.
+STARTS = [("“I have never had an advisor.”","We start with what you have, what it is worth, and what has a date on it. No jargon and no assumption that you have done this before."),
+          ("“A big firm already pitched me.”","Then you have seen a deck. My first meeting is about your documents, your dates, and your questions. If I am not the right fit, I will say so on the first call."),
+          ("“I have been doing it myself.”","A spreadsheet got you this far. The stakes changed. You want decisions modeled, coordinated, and followed through, not a collection of tips.")]
+HOW = [("I read the documents first.","Statements, plan rules, agreements, last year’s return. The planning starts there, before anyone talks about a portfolio."),
+       ("Tax is looked at before the transaction.","We work through what a decision could cost with your CPA before you act, not after."),
+       ("You leave with a calendar.","Deadlines and decisions go on one planning calendar with a regular meeting rhythm."),
+       ("The price comes first.","Fees are on this page. Exact scope and fees are provided in writing before you decide whether to engage us."),
+       ("A fiduciary, all the time.","Tidemark is a fee-only, independent, SEC-registered investment adviser."),
+       ("You work with your advisor.","Backed by Tidemark’s planning, investment, and service team.")]
+FIT_YES = ("You want the full decision, not a hot take.",["The decision in front of you is large enough that a mistake would be expensive.","You want decisions modeled, coordinated, and followed through, not a collection of tips.","You are willing to share the full picture and delegate meaningful work.","You think in years and decades, and want your spouse or family included in the plan."])
+FIT_NO = ("You want an answer without the context.",["You are looking for market predictions, trades, or a stock picker.","You want someone to validate a decision you have already made.","You are shopping only for the lowest price before defining the problem.","You want advice without sharing the facts the advice depends on."])
+PROCESS4 = [("First conversation","Start with what changed","We begin with your goals, priorities, and the decisions in front of you, and explore whether the relationship fits."),
+            ("Get organized","See everything in one place","Accounts, agreements, employer benefits, tax returns, insurance, and estate documents become one financial picture."),
+            ("Build the plan","Compare the real paths","We evaluate your choices across investments, taxes, risk, cash flow, retirement, and the people who depend on you."),
+            ("Ongoing","Do the work and revisit it","We turn the plan into a calendar and keep a regular meeting rhythm, so the next decision finds us already oriented.")]
+FIRM_PRICE = [("Flat fee planning","$800 to $10,000","A written plan, priced by complexity.",["A fixed fee, agreed in writing at the start.","You are under no obligation to implement the plan through Tidemark.","Planning fees may be waived for clients with more than $500,000 managed by us."]),
+              ("Ongoing wealth management","0.50% to 1.50%","A year, based on size and complexity.",["Planning and portfolio management together, on a regular meeting rhythm.","Portfolios are managed in house by our investment desk.","Your accounts are held in your name at an independent custodian."])]
+ROLE = {"tyler-abney":"Co-founder and Managing Partner. Leads financial planning and works with senior executives on stock option strategy.",
+        "josh-stipcich":"Co-founder and Chief Operating Officer. Oversees operations, processes, and the onboarding of new advisors.",
+        "lisa-aoki":"Investment Operations Director and our in-house CFA® charterholder. Runs portfolios, research, and trading."}
+
+PAGE = {
+ "frank-alvarez": dict(photo="img/frank.jpg", call="Start with a 30-minute call",
+   h1="Your equity changed the numbers. <em>Now the decisions matter.</em>",
+   lede="Much of my work today is with current and former employees of SpaceX, Tesla, and Anduril. They are paid in equity and they do not have time to decode it. That is my job: concentrated stock, private-company shares, tender offers, lockups, and life after liquidity.",
+   creds=["San Diego, in person or virtual","English and Spanish"],
+   press="Recently quoted in The New York Times and Bloomberg on the decisions SpaceX employees face.",
+   triggers=["Your equity is now worth more than everything else you own combined.","A tender offer, an IPO, a lockup expiration, or your next vest has put a date on the decision.","Your CPA, your spouse, and your brokerage account are each working from a different number."],
+   starts=[("“I have never had an advisor.”","Until the equity, there was no reason to. We start with what you have, what it is worth, and what has a date on it. No jargon and no assumption that you have done this before."),
+           ("“A big firm already pitched me.”","Then you have seen a deck. My first meeting is about your grant agreements, your dates, and your tax bill. If I am not the right fit, I will say so on the first call."),
+           STARTS[2]],
+   who_h="Two financial turning points. <em>One coordinated plan.</em>",
+   who_lede="Equity compensation is the work I lead with. Retirement planning for engineers is a longstanding part of the practice I continue to serve.",
+   primary=("Equity-compensated professionals at high-growth companies","For people whose grants, company stock, and upcoming liquidity decisions have become too consequential to manage one transaction at a time."),
+   stages=[("Still private","Double-trigger RSUs, options with an expiration date, and a tender offer with a deadline on how much to sell.",["Option exercise","AMT","Tender offer"]),
+           ("Going public","Years of RSUs settle at once, the tax withheld may fall well short of the tax owed, and the lockup decides when you can act.",["IPO","RSU settlement","Lockup"]),
+           ("Already public","A vest every quarter, a trading window that opens and closes, and one stock that has become most of your net worth.",["Quarterly vest","Trading window","Concentration"])],
+   who_note="Most of this work today is with current and former SpaceX, Tesla, and Anduril employees. The same questions now come from people at Anthropic and OpenAI, and the planning starts the same way: read the plan documents first.",
+   second=("Engineers nearing or living in retirement","For families moving from accumulation to income who want every major election to support the life they built.",["Pension and retirement-date decisions","401(k) rollover coordination","Social Security and income planning","A plan both spouses can understand"]),
+   lab=True,
+   how=[("I read the plan documents first.","Grant agreements, plan rules, tender terms. The planning starts there, before anyone talks about a portfolio."),
+        ("The tax is looked at before the transaction.","What an exercise could mean for AMT. What a vest leaves unpaid. What the lockup allows. Worked through with your CPA before you act."),
+        ("You leave with a calendar.","Windows, deadlines, and vests become a planning calendar and a regular meeting rhythm, so the next window finds us already oriented."),
+        ("A focused client list.","I keep it intentionally focused. This work depends on knowing your situation cold."),
+        ("The price comes first.","The minimums are on this page. Exact scope and fees are provided in writing before you decide whether to engage us."),
+        ("You work with your advisor.","Backed by the team below. In English or Spanish, in person or virtual.")],
+   support=[("brionna","Brionna Parker","Executive assistant. Scheduling, paperwork, and making sure nothing we agreed on is left floating.")],
+   price=[("Flat fee planning","$10,000","Minimum planning engagement.",["A fixed fee, agreed in writing at the start.","Built around a decision: an exercise, a tender, an IPO year, a lockup.","You are under no obligation to implement the plan through Tidemark."]),
+          ("Ongoing wealth management","$1M","Starts at $1 million.",["The fee is a percentage of assets under management and decreases as assets grow.","Planning and portfolio management together, on a regular meeting rhythm.","Your accounts are held in your name at an independent custodian."])],
+   price_lede="These are the two typical entry points to work with me. Exact scope and fees are provided in writing before you decide whether to engage us.",
+   cost_answer="There are two typical entry points. Flat fee planning has a $10,000 minimum engagement. Ongoing wealth management starts at $1 million, and the fee is a percentage of assets under management that decreases as assets grow. Exact scope and fees are provided in writing before you decide whether to engage us.",
+   fit_lede="I keep my client list intentionally focused. This work depends on knowing your situation cold. It is not about dropping in for a transaction and disappearing after the deadline.",
+   quote="Nobody I work with needs their company explained to them. <em>They need someone who has read the equity plan.</em>", scene="launch",
+   about_h="The numbers matter because the life behind them matters more.",
+   about=["I have always gravitated toward people who value facts, want to understand the tradeoffs, and do not need financial advice wrapped in theater. That made engineers a natural fit early in my career and led directly to the concentrated-stock and equity-compensation work I do today.",
+          "I am a husband to Melisa and dad to James. Becoming a father changed the way I think about wealth: less as a score, and more as time, flexibility, and the ability to care for the people you love.",
+          "Outside the office, I am usually cooking, traveling with my family, or planning the next trip to Italy."],
+   facts=[("Education","Economics, San Diego State University"),("Languages","English and Spanish"),("Home base","San Diego, California")],
+   press_h="Perspective shaped by the work, not the headline.",
+   press_p="Frank was recently quoted in The New York Times and Bloomberg on his work with SpaceX employees: sudden wealth, concentration, and life after liquidity. His commentary has also appeared in Yahoo Finance.",
+   outlets=["Bloomberg","The New York Times","Yahoo Finance"],
+   faq=[("A large firm already pitched me. How is this different?","I can only speak to how I work. I keep my client list intentionally focused, and the planning starts by reading your plan documents. The minimums are on this page, and exact scope and fees are in writing before you decide."),
+        ("I do not work at SpaceX, Tesla, or Anduril. Does this still apply to me?","Often, yes. The same questions now come from people at Anthropic and OpenAI, and the planning starts the same way: read the plan documents first.")],
+   where="No. I am based in San Diego and meet in person or virtually, in English or Spanish.",
+   close=("Planning works best <em>before the deadline.</em>","Tell me what is coming up: a vest, a tender, a lockup date. We will use the first conversation to decide whether there is a real fit and what the next decision needs from us."),
+   nonaff="SpaceX, Tesla, Anduril, Anthropic, OpenAI, Bloomberg, The New York Times, Yahoo Finance"),
+
+ "tyler-abney": dict(
+   h1="Your options came with a calendar. <em>Plan around it.</em>",
+   lede="I work with biotech and life science executives in San Diego: stock options, RSUs, ESPPs, blackout windows, and 10b5-1 plans. I also plan for educators with CalSTRS and CalPERS pensions.",
+   creds=["San Diego, in person or virtual"],
+   triggers=["A grant is about to expire, or you are changing companies.","A readout, a merger, or a blackout window has put a date on the decision.","One company’s stock has become most of your net worth."],
+   who_h="Executives paid in equity. <em>Educators paid in pensions.</em>",
+   who_lede="Both come with rules most advisors never read. I have spent my career reading them.",
+   primary=("Biotech and life science executives","Highly compensated people with equity ownership, concentrated or restricted stock, deferred compensation, and trading restrictions."),
+   stages=[("Options and grants","What to exercise, when, and what it costs in cash and tax.",["NQSOs","RSUs","ESPP"]),
+           ("Windows and plans","Blackouts decide when you can act. A 10b5-1 plan lets sales continue through them.",["Blackout windows","10b5-1"]),
+           ("Concentration","When one stock is most of your net worth, the plan is how you bring that down on purpose.",["Concentrated stock","Deferred compensation"])],
+   second=("Educators","For teachers and professors planning a retirement built on a pension.",["CalSTRS and CalPERS","403(b) plans","Social Security claiming strategy"]),
+   lab=True,
+   about_h="A planner first. A managing partner second.",
+   about=["I co-founded Tidemark with Josh Stipcich, and I still lead financial planning for the firm. I completed the CFP® certification program at Boston University and became a branch manager at 25.",
+          "My wife, Ashley, and I are San Diego natives raising two sons, Jackson and Hudson."],
+   facts=[("Credentials","CFP®, AIF®"),("Education","CFP® program, Boston University"),("Home base","San Diego, California")],
+   where="No. I am based in San Diego and meet in person or virtually."),
+
+ "jared-redfield": dict(
+   h1="Your net worth can change in a quarter. <em>Your plan should keep up.</em>",
+   lede="I work with tech employees and their families in San Diego: complicated benefits, wealth that builds quickly, and big swings in net worth. I also help families through inheritance, new wealth, and retirement.",
+   creds=["San Diego, in person or virtual"],
+   triggers=["Your employer stock has become a large part of what you own.","An inheritance or a liquidity event arrived all at once.","Retirement has gone from an idea to a date."],
+   who_h="Tech employees. <em>And families in transition.</em>",
+   who_lede="The plan starts with you, then adds what your employer offers.",
+   primary=("Tech employees and their families","Fast-paced work, complicated benefits, and little time to give either the attention they need."),
+   ticks=["Employer stock plans and stock options","Investment management and tax-efficient strategies","College funding and life insurance planning","Estate planning coordination"],
+   second=("Families in transition","Life events that need careful planning and experienced guidance.",["Inheritance","New wealth","Retirement"]),
+   lab=True,
+   about_h="No stone left unturned.",
+   about=["I tie the fundamentals of planning around one person to the strategies available to tech employees, and I am active in the San Diego community I serve."],
+   facts=[("Focus","Tech employees and families"),("Home base","San Diego, California")],
+   where="No. I am based in San Diego and meet in person or virtually."),
+
+ "brad-duerks": dict(
+   h1="Plan for the life you want. <em>Then live it.</em>",
+   lede="I work with families and individuals in the Inland Empire. I have been in financial services continuously since 2001.",
+   creds=["Inland Empire, in person or virtual"],
+   triggers=["Retirement is close enough to need real numbers.","You want one plan for the whole family, not a drawer of statements.","You would rather sit down with someone nearby."],
+   who_h="Families in the Inland Empire.",
+   who_lede="A plan for the things you want to do and have, and someone to keep it on track.",
+   primary=("Families and individuals","People who want their retirement, investments, and family goals in one plan."),
+   ticks=["Retirement planning","Investment management","Planning for the whole family"],
+   about_h="“You can live the life you want to live if you plan for it.”",
+   about=["I was fortunate to grow up in a family that made financial planning and fiscal responsibility a top priority. I grew up in Redding and earned my finance degree at San Diego State.",
+          "My wife, Alicia, and I have three children. I coach youth soccer and baseball."],
+   facts=[("Education","Finance, San Diego State University"),("In financial services since","2001"),("Home base","Inland Empire, California")],
+   where="No. I am based in the Inland Empire and meet in person or virtually."),
+
+ "anthony-mclean": dict(
+   h1="Divorce raises financial questions. <em>Get them answered.</em>",
+   lede="I help people with the money side of divorce and other major life transitions. I am a Certified Divorce Financial Analyst®, and I have been through it myself.",
+   creds=["San Diego, in person or virtual"],
+   triggers=["You are considering divorce, or in the middle of one.","You need to understand a settlement before you sign it.","The decree is final, and now everything is in your name."],
+   who_h="Through the whole process. <em>Not just the settlement.</em>",
+   who_lede="Money questions get harder during a divorce. I work with you at every stage.",
+   primary=("People going through divorce","Clear numbers when the stress is highest, so the decisions you make hold up years later."),
+   stages=[("Before","What you have, what it is worth, and what the options could mean for you.",["Pre-divorce"]),
+           ("During","Financial analysis to support you through mediation or litigation.",["Mediation","Litigation"]),
+           ("After","Putting the decree into effect and building a plan around your new picture.",["Post-decree"])],
+   second=("Other major life transitions","The same planning, applied to the other big changes.",["Retirement","Estate planning","Cash management"]),
+   about_h="I learned this the personal way.",
+   about=["My own divorce was amicable, and it still left financial questions nobody answered. I committed to being that resource for other people and earned the Certified Divorce Financial Analyst® designation.",
+          "I am a San Diego native and came home after attending Southern Illinois University."],
+   facts=[("Credentials","CDFA®, CPFA®"),("Home base","San Diego, California")],
+   extra_fine="Tidemark does not provide legal advice. Your attorney remains your attorney, and we coordinate the financial analysis with them.",
+   where="No. I am based in San Diego and meet in person or virtually."),
+
+ "adam-mcmillian": dict(
+   h1="Most of your wealth is in the business. <em>Plan how it comes out.</em>",
+   lede="I work with owners of trade and blue-collar businesses: building, protecting, and eventually handing over the wealth tied up in the company. Before financial planning, I worked in the tree and grading industry.",
+   creds=["San Diego, in person or virtual"],
+   triggers=["You are thinking about selling the business or handing it over.","Cash flow is irregular, and planning around it is hard.","The business depends on you being there every day."],
+   who_h="Built with your hands. <em>Planned on paper.</em>",
+   who_lede="Trade businesses have their own financial problems. I know them from the job site.",
+   primary=("Owners of trade and blue-collar businesses","Comprehensive planning and exit strategy for people whose net worth is the company."),
+   stages=[("Build","Plan around irregular cash flow so the business and the household both work.",["Cash flow"]),
+           ("Protect","Reduce how much the value of the company depends on you.",["Owner dependence","Valuation"]),
+           ("Transition","Decide how and when the wealth in the business becomes wealth outside it.",["Exit planning"])],
+   about_h="I have stood in your boots.",
+   about=["I worked in the tree and grading industry before I became a planner, so I know the trades and the people who run them. I am a Certified Exit Planning Advisor and a 2023 graduate of Greensboro College.",
+          "Outside the office I follow the Ravens, the Yankees, and Wake Forest."],
+   facts=[("Credential","CEPA®"),("Education","Greensboro College")],
+   where="No. I meet in person or virtually."),
+
+ "giovanna-leyva": dict(
+   h1="A milestone is coming. <em>Be ready for it.</em>",
+   lede="I help clients prepare for major financial milestones: retirement, passing wealth on tax-efficiently, and managing investments along the way.",
+   creds=["San Diego, in person or virtual"],
+   triggers=["Retirement is getting close.","You want to pass wealth on without losing more than necessary to tax.","Your accounts have never been looked at as one picture."],
+   who_h="Plans built on trust. <em>And followed through.</em>",
+   who_lede="I am both a planner and the person who manages key client service matters, so what we decide gets done.",
+   primary=("Individuals and families planning ahead","Comprehensive financial planning and wealth management, tailored to you."),
+   ticks=["Retirement planning","Tax-efficient wealth transfer","Investment management"],
+   about_h="Born and raised in San Diego.",
+   about=["I earned my degree in financial services and a certificate in personal financial planning at San Diego State, and I have wanted to better my community since I was young.",
+          "Outside of work: time with the people I love, time outdoors, and fitness."],
+   facts=[("Credential","CFP®"),("Education","San Diego State University"),("Home base","San Diego, California")],
+   where="No. I am based in San Diego and meet in person or virtually."),
+}
+
+def advisor_long(p):
+    d = PAGE[p["slug"]]; f = first(p); book = p["book"] or CONTACT_URL; own = "starts" in d
+    call = d.get("call", f"Book a call with {f}")
+    nav = [("#who","Who I help"),("#how","How I work"),("#team","My team"),("#pricing","Pricing"),("#about","About"),("#questions","Questions")]
+    photo = d.get("photo", f'img/team/{p["img"]}.jpg')
+    creds = "".join(f"<span>{c}</span>" for c in d["creds"])
+    trig = "".join(f'<li><p>{t}</p></li>' for t in d["triggers"])
+    starts = "".join(f'<article><h3>{h}</h3><p>{t}</p></article>' for h,t in d.get("starts", STARTS))
+    if "stages" in d:
+        main = '<div class="stages" data-prog="draw" data-steps=".stage">' + "".join(f'<div class="stage"><h4>{h}</h4><p>{t}</p><div class="chips">{"".join(f"<span>{c}</span>" for c in ch)}</div></div>' for h,t,ch in d["stages"]) + '</div>'
+    else:
+        main = '<ul class="ticks">' + "".join(f"<li>{t}</li>" for t in d["ticks"]) + '</ul>'
+    sec = d.get("second")
+    aside = f'<div class="stack aside"><h3 class="d3">{sec[0]}</h3><p>{sec[1]}</p><ul class="ticks">{"".join(f"<li>{t}</li>" for t in sec[2])}</ul></div>' if sec else ""
+    who_note = f'<p class="note" style="max-width:74ch">{d["who_note"]}</p>' if d.get("who_note") else ""
+    lab = f"""<section class="band lab" id="numbers">
+  <div class="w">
+    <div class="stack head"><h2 class="d2">The tax bill can be set before you sell a single share.</h2><p class="lede">These are the first two things we check when an exercise or a vest has a date on it. Move the inputs to see your own order of magnitude.</p></div>
+    {open(os.path.join(ROOT,"tools","equity_lab.html")).read()}
+  </div>
+</section>
+""" if d.get("lab") else ""
+    how = "".join(f'<li><h3>{h}</h3><p>{t}</p></li>' for h,t in d.get("how", HOW))
+    people = [(q["img"], full(q), ROLE[q["slug"]], q["slug"]+".html") for q in TEAM if q["slug"] in ROLE and q["slug"] != p["slug"]]
+    people = [(i, n, r, "") for i,n,r in d.get("support", [])] + sorted(people, key=lambda x: x[0] != "lisa")
+    crew = "".join(f'<li><img src="img/team/{i}.jpg" alt="" width="600" height="800" loading="lazy"><div><h3>{n}</h3><p>{r}</p></div></li>' for i,n,r,_ in people)
+    service = "" if d.get("support") else '<p class="note" style="margin-top:28px">Day to day, our client service team (Lillie Brown, Dylan Maiorano, and Brionna Parker) opens accounts, moves money when you ask, and makes sure a question gets an answer.</p>'
+    steps = "".join(f'<li><span class="tag">{t}</span><h3 class="d3">{h}</h3><p>{x}</p></li>' for t,h,x in PROCESS4)
+    plans = "".join(f'<div class="plan"><span class="tag">{t}</span><p class="fig{" long" if len(fig) > 7 else ""}">{fig}</p><h3>{h}</h3><ul>{"".join(f"<li>{x}</li>" for x in li)}</ul></div>' for t,fig,h,li in d.get("price", FIRM_PRICE))
+    price_lede = d.get("price_lede", "These are Tidemark’s published fees. Exact scope and fees are provided in writing before you decide whether to engage us.")
+    cost = d.get("cost_answer", "Flat fee planning runs from $800 to $10,000 depending on complexity. Ongoing wealth management is 0.50% to 1.50% of assets a year and includes planning. Exact scope and fees are provided in writing before you decide whether to engage us.")
+    fy = "".join(f"<li>{x}</li>" for x in FIT_YES[1]); fn = "".join(f"<li>{x}</li>" for x in FIT_NO[1])
+    scene = f"""<section class="scene" data-prog aria-label="A word from {f}">
+  <div class="plane sky" aria-hidden="true"><img src="img/{d["scene"]}-back.jpg" alt="" width="2400" height="1350"></div>
+  <div class="plane shade" aria-hidden="true"></div>
+  <div class="plane q"><div class="w"><blockquote class="quote">“{d["quote"]}”</blockquote><p class="by">{p["name"]}</p></div></div>
+  <div class="plane land" aria-hidden="true"><img src="img/{d["scene"]}-fore.webp" alt="" width="2400" height="1350"></div>
+</section>
+""" if d.get("quote") else ""
+    facts = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k,v in d["facts"])
+    lic = f'<p class="fine">CA Insurance Lic. #{p["lic"]}</p>' if p.get("lic") else ""
+    award = f'<div class="award"><h3 class="d3">Recognition</h3><p class="fine">{FORBES}</p><p class="fine"><b>Before publication:</b> add the date the ranking was issued and the period it covers, and confirm whether any fee was paid to use it.</p></div>' if p.get("award") else ""
+    xfine = f'<p class="fine">{d["extra_fine"]}</p>' if d.get("extra_fine") else ""
+    press = f"""<section class="band foam" id="press">
+  <div class="w about">
+    <div class="stack"><h2 class="d2">{d["press_h"]}</h2><p>{d["press_p"]}</p><p class="note">Media appearances are not endorsements of advisory services.</p></div>
+    <ul class="outlets">{"".join(f"<li>{o}</li>" for o in d["outlets"])}</ul>
+  </div>
+</section>
+""" if d.get("outlets") else ""
+    qa = [("I have never worked with an advisor. Where do we start?","With a first call. Tell me what is coming up. If we work together, the next step is getting your accounts, documents, tax returns, and benefits into one financial picture."),
+          ("What does it cost to work with you?", cost)] + d.get("faq", []) + [
+          ("Will you work with my CPA?","Yes. Part of the job is getting your CPA, your spouse, and your accounts working from the same number. Tidemark does not provide tax or legal advice, so your CPA and attorney stay in their roles and we coordinate the plan with them."),
+          ("Who manages my investments?","Tidemark’s own investment desk, led by Lisa Aoki, CFA®. Your accounts are held in your name at an independent custodian."),
+          ("Do I need to be nearby?", d["where"])]
+    faq = "".join(f'<details{" open" if i == 0 else ""}><summary>{q}</summary><p>{a}</p></details>' for i,(q,a) in enumerate(qa))
+    ch, cs = d.get("close", (f"Start with a conversation. <em>No pitch.</em>", "Tell me what is coming up. We will use the first conversation to decide whether there is a real fit and what the next decision needs from us."))
+    draft = "" if own else f'<p class="fine"><b>Draft note:</b> this page is built on the same template as Frank Alvarez’s. The headline, the three situations, and the “who I help” text were written from {f}’s published bio and need {f}’s review. The starting points, the fit lists, and the questions are the firm’s standard text until {f} replaces them through the advisor questionnaire.</p>'
+    side = f'<figure class="portrait"><img src="{photo}" alt="{p["name"]}" width="600" height="800"><figcaption><b>{full(p)}</b>{p["title"]}</figcaption></figure>'
+    nonaff = f'<p>{p["name"]} and Tidemark Financial Partners are independent of and are not affiliated with, sponsored by, or endorsed by {d["nonaff"]}, or any other company or publication referenced on this page.</p>' if d.get("nonaff") else ""
+    return head(f"Tidemark Advisor Page: {p['name']}", f"Draft advisor page for {full(p)}, {p['title']} at Tidemark Financial Partners: who {f} helps, how {f} works, the team behind {f}, pricing, fit, and how to book a first call.") + header("", nav, book) + f"""<main>
+<section class="eh card" data-lead>
+  <div class="w">
+    <div class="stack">
+      <p class="tag">{full(p)}, Tidemark Financial Partners</p>
+      <h1 class="d1 two-line">{d["h1"]}</h1>
+      <p class="lede">{d["lede"]}</p>
+      <div class="cta-row"><a class="btn btn-light" href="{book}" target="_blank" rel="noopener">{call}</a><a class="more" href="#how">How I work</a></div>
+      <p class="creds"><b>Fee-Only · Fiduciary · Independent</b>{creds}</p>
+      {f'<p class="note">{d["press"]} <a href="#press">See the coverage</a></p>' if d.get("press") else ''}
+    </div>
+    {side}
+  </div>
+  <div class="w"><p class="tag trig-h">This usually starts when</p><ul class="triggers">{trig}</ul></div>
+</section>
+
+<section class="band" id="starting">
+  <div class="w">
+    <div class="stack head"><h2 class="d2">Many people who call me have never done this before.</h2></div>
+    <div class="starts">{starts}</div>
+  </div>
+</section>
+
+<section class="band foam" id="who">
+  <div class="w">
+    <div class="stack head"><p class="tag">Who I help</p><h2 class="d2 two-line">{d["who_h"]}</h2><p class="lede">{d["who_lede"]}</p></div>
+    <div class="two{'' if sec else ' solo'}">
+      <div class="stack" style="gap:26px"><h3 class="d3 big3">{d["primary"][0]}</h3><p>{d["primary"][1]}</p>{main}{who_note}</div>
+      {aside}
+    </div>
+    {xfine}
+  </div>
+</section>
+
+{lab}<section class="band on-dark" id="how">
+  <div class="w">
+    <div class="stack head"><p class="tag">How I work</p><h2 class="d2">What you should expect from me.</h2></div>
+    <ul class="diff">{how}</ul>
+  </div>
+</section>
+
+<section class="band" id="team">
+  <div class="w">
+    <div class="stack head"><p class="tag">My team</p><h2 class="d2 two-line">You hire one advisor. <em>You get the whole team.</em></h2><p class="lede">Your portfolio is managed in house by a CFA® charterholder, not sent out. The firm’s founders are down the hall.</p></div>
+    <ul class="crew">{crew}</ul>
+    {service}
+  </div>
+</section>
+
+<section class="band foam" id="process">
+  <div class="w">
+    <div class="stack head"><p class="tag">The client experience</p><h2 class="d2 two-line">You bring the context. <em>We build the decision map.</em></h2></div>
+    <ol class="steps" data-prog="draw" data-steps="li">{steps}</ol>
+  </div>
+</section>
+
+<section class="band price" id="pricing">
+  <div class="w">
+    <div class="stack head"><p class="tag">Pricing</p><h2 class="d2">Know the threshold before you make the call.</h2><p class="lede">{price_lede}</p></div>
+    <div class="plans">{plans}</div>
+    <ul class="plain"><li><b>In writing, first.</b>You see the scope and the fee before you decide.</li><li><b>No performance fees.</b>Tidemark does not charge fees based on investment performance.</li><li><b>Other costs are separate.</b>Custodians and funds charge their own fees, such as transaction fees and fund expenses.</li></ul>
+  </div>
+</section>
+
+<section class="band" id="fit">
+  <div class="w">
+    <div class="stack head"><p class="tag">The honest filter</p><h2 class="d2">Selective by design.</h2><p class="lede">{d.get("fit_lede","This work depends on knowing your situation well. It is not about dropping in for a transaction and disappearing afterward.")}</p></div>
+    <div class="fit-grid">
+      <div class="fit"><p class="tag">Likely a strong fit</p><h3 class="d3">{FIT_YES[0]}</h3><ul>{fy}</ul></div>
+      <div class="fit no"><p class="tag">Probably not the right fit</p><h3 class="d3">{FIT_NO[0]}</h3><ul>{fn}</ul></div>
+    </div>
+    <p class="note" style="margin-top:36px">If I am not the right fit, I will say so on the first call. I will point you in a better direction when I can.</p>
+  </div>
+</section>
+
+{scene}<section class="band foam" id="about">
+  <div class="w">
+    <div class="about"><div class="stack"><p class="tag">About {f}</p><h2 class="d2">{d["about_h"]}</h2></div><div class="stack">{"".join(f"<p>{x}</p>" for x in d["about"])}{lic}</div></div>
+    <dl class="facts">{facts}</dl>
+    {award}
+  </div>
+</section>
+
+{press}<section class="band" id="questions">
+  <div class="w faq-grid">
+    <div class="stack"><p class="tag">Before the first call</p><h2 class="d2">Questions people ask first.</h2></div>
+    <div>{faq}{draft}</div>
+  </div>
+</section>
+
+{contact(ch, cs, call, book, phone(p))}
+</main>
+""" + footer(nonaff)
 
 STEPS6 = [("Meet and greet","Meet your specialist and tell us what is going on."),("Explore","What matters to you, what your life will look like, and what it will take to pay for it."),("Get organized","We gather the documents: grant agreements, statements, plan documents, tax returns."),("Analyze","Behind the scenes, our team reviews what you have, the risks you carry, and a strategy for your goals."),("Implement","We present the plan and answer every question. When you are comfortable, we put it into effect."),("Monitor","Markets and lives change. We review on a set schedule and adjust.")]
 ASKS = [("Are you a fiduciary all the time?","Yes. Tidemark is a fee-only, independent registered investment adviser."),
@@ -717,7 +1044,7 @@ if __name__ == "__main__":
     out = {"index.html": home()}
     for p in (EQUITY, BIOTECH, ENGINEERS): out[p["file"]] = page(p)
     out["team.html"] = team(); out["process.html"] = process(); out["advisors.html"] = for_advisors()
-    for p in TEAM: out[p["slug"] + ".html"] = advisor(p)
+    for p in TEAM: out[p["slug"] + ".html"] = advisor_long(p) if p["slug"] in PAGE else advisor_short(p)
     for name, text in out.items():
         open(os.path.join(ROOT, name), "w").write(text)
         print(name, len(text))

@@ -1,0 +1,35 @@
+<div class="lab-grid">
+      <form class="calc" id="isoCalc" aria-label="ISO exercise spread illustration">
+        <h3>Exercising ISOs: the spread the AMT counts</h3>
+        <p>When you exercise incentive stock options and hold the shares, the gap between your strike price and the current value is added to your income for the alternative minimum tax, even though you have not sold anything.</p>
+        <div class="field"><div class="rowb"><label for="isoN">Options you exercise</label><output id="isoNOut" for="isoN">25,000</output></div><input type="range" id="isoN" min="1000" max="200000" step="1000" value="25000"></div>
+        <div class="field"><div class="rowb"><label for="isoK">Strike price per share</label><output id="isoKOut" for="isoK">$3.00</output></div><input type="range" id="isoK" min="0.25" max="60" step="0.25" value="3"></div>
+        <div class="field"><div class="rowb"><label for="isoV">Current value per share</label><output id="isoVOut" for="isoV">$85</output></div><input type="range" id="isoV" min="1" max="600" step="1" value="85"></div>
+        <div class="bar" aria-hidden="true"><i class="a" id="isoBarA"></i><i class="b" id="isoBarB"></i></div>
+        <dl class="readout">
+          <div><dt>Cash you pay to exercise</dt><dd id="isoCost">$75,000</dd></div>
+          <div class="k-b"><dt>Spread counted as AMT income</dt><dd id="isoSpread">$2,050,000</dd></div>
+        </dl>
+        <p class="note">Illustration only. It shows the spread, not the tax. Whether you owe alternative minimum tax, and how much, depends on your other income, deductions, filing status, the AMT exemption, and state rules. Selling in the same year changes the treatment. This is not tax advice. Please consult your tax professional.</p>
+      </form>
+      <form class="calc" id="rsuCalc" aria-label="RSU withholding gap illustration">
+        <h3>Vesting RSUs: the withholding gap</h3>
+        <p>Employers generally withhold federal income tax on a vest at a flat supplemental rate: 22%, or 37% on supplemental wages above $1 million in a year. If your bracket is higher, the difference comes due when you file.</p>
+        <div class="field"><div class="rowb"><label for="vest">Value of shares vesting this year</label><output id="vestOut" for="vest">$400,000</output></div><input type="range" id="vest" min="50000" max="3000000" step="25000" value="400000"></div>
+        <fieldset class="field">
+          <legend>Your top federal bracket</legend>
+          <div class="seg">
+            <label><input type="radio" name="br" id="br24" value="24">24%</label>
+            <label><input type="radio" name="br" id="br32" value="32">32%</label>
+            <label><input type="radio" name="br" id="br35" value="35" checked>35%</label>
+            <label><input type="radio" name="br" id="br37" value="37">37%</label>
+          </div>
+        </fieldset>
+        <div class="bar" aria-hidden="true"><i class="a" id="barHeld"></i><i class="b" id="barShort"></i></div>
+        <dl class="readout">
+          <div><dt>Withheld at vest</dt><dd id="oHeld">$88,000</dd></div>
+          <div class="k-b"><dt id="gapLabel">Still due at filing</dt><dd id="oGap">$52,000</dd></div>
+        </dl>
+        <p class="note">Illustration only, using federal income tax alone. It treats the whole vest as taxed at the bracket you select, assumes no other supplemental wages this year, and leaves out state tax, Social Security, Medicare, and any estimated payments. Your result will differ. This is not tax advice. Please consult your tax professional.</p>
+      </form>
+    </div>
