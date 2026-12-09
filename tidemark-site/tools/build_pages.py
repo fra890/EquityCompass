@@ -91,7 +91,7 @@ CASES = [
 ]
 SAMPLE_FINE = "Sample numbers for illustration, based on situations we see with SpaceX employees. They are not any client’s actual position or result, and they are not a promise of any outcome. Tax figures use only the assumptions stated and will differ for you. These hypothetical situations are based on real-life examples. Names and circumstances have been changed. They are for general information only, not individual advice or recommendations. Consult your advisor about strategies appropriate for you."
 HYPO_FINE = "These hypothetical situations are based on real-life examples. Names and circumstances have been changed. They are for general information only, not individual advice or recommendations, and they are not a promise of any outcome. Consult your advisor about strategies appropriate for you."
-NONAFF = "<p>Tidemark Financial Partners and its advisors are independent of and are not affiliated with, sponsored by, or endorsed by SpaceX or any other company referenced on this page.</p>"
+NONAFF = "<p>Tidemark Financial Partners and its advisors are independent of and are not affiliated with, sponsored by, or endorsed by SpaceX, Bloomberg, The New York Times, Yahoo Finance, or any other company or publication referenced on this page.</p>"
 
 def cases(full):
     out = []
@@ -140,10 +140,10 @@ def home():
 <div class="hero-track" id="track" data-lead>
   <section class="hero" id="hero" aria-label="Introduction">
     <div class="plane fill-sun" aria-hidden="true"></div>
-    <div class="plane p-back" aria-hidden="true"><img src="img/cove-back.jpg" alt="" width="2400" height="1350"><img class="sun" src="img/cove-gold-back.jpg" alt="" width="2400" height="1350"></div>
+    <div class="plane p-back" aria-hidden="true"><img src="img/pier-back.jpg" alt="" width="2400" height="1350"><img class="sun" src="img/pier-gold-back.jpg" alt="" width="2400" height="1350"></div>
     <div class="plane scrim" aria-hidden="true"></div>
     <div class="plane topfade" aria-hidden="true"></div>
-    <div class="plane p-mid" aria-hidden="true"><img src="img/cove-mid.webp" alt="" width="2400" height="1350"><img class="sun" src="img/cove-gold-mid.webp" alt="" width="2400" height="1350"></div>
+    <div class="plane p-mid" aria-hidden="true"><img src="img/pier-mid.webp" alt="" width="2400" height="1350"><img class="sun" src="img/pier-gold-mid.webp" alt="" width="2400" height="1350"></div>
     <div class="plane hero-copy c1" id="c1"><div class="w">
       <p class="byline">Fee-Only · Fiduciary · Independent</p>
       <h1 class="d1 two-line">Specialized advice for <em>specialized professionals.</em></h1>
@@ -154,11 +154,13 @@ def home():
       <p class="d1 two-line">Paid in equity. <em>Taxed on a schedule.</em></p>
       <p>The grant letter says what you were given. It does not say what to do when the window opens.</p>
     </div></div>
-    <div class="plane p-fore" aria-hidden="true"><img src="img/cove-fore.webp" alt="" width="2400" height="1350"><img class="sun" src="img/cove-gold-fore.webp" alt="" width="2400" height="1350"></div>
+    <div class="plane p-fore" aria-hidden="true"><img src="img/pier-fore.webp" alt="" width="2400" height="1350"><img class="sun" src="img/pier-gold-fore.webp" alt="" width="2400" height="1350"></div>
     <div class="plane endfade" aria-hidden="true"></div>
     <span class="cue" aria-hidden="true"></span>
   </section>
 </div>
+
+<div class="press"><div class="w"><span>Our advisors have been quoted in</span><b>Bloomberg</b><b>The New York Times</b><b>Yahoo Finance</b></div></div>
 
 <section class="band" id="who">
   <div class="w">
@@ -167,12 +169,22 @@ def home():
   </div>
 </section>
 
-<section class="on-dark manifesto" id="about">
+<section class="band foam" id="about">
+  <div class="w about">
+    <h2 class="d2">We create individualized strategies because a one-size-fits-all approach does not fit everyone.</h2>
+    <div class="stack">
+      <p class="lede">Tidemark Financial Partners is an independent wealth management and comprehensive financial planning services firm. Our specialty is developing holistic plans that incorporate your unique employer benefits and equity compensation. Our team is dedicated to the specific guidance that can answer your questions and help provide your family with confidence.</p>
+      <a class="more dash" href="#contact">Get in touch</a>
+    </div>
+  </div>
+</section>
+
+<section class="on-dark manifesto" id="relationships">
   <div class="w">
-    <h2 class="say" data-words>We create individualized strategies because a one-size-fits-all approach does not fit everyone.</h2>
+    <h2 class="say" data-words>Relationships are the core of our business.</h2>
     <div class="after">
-      <p>Tidemark Financial Partners is an independent wealth management and comprehensive financial planning firm. Our specialty is building plans around your specific employer benefits and equity.</p>
-      <div class="stack"><p>Success takes a long-term relationship: learning about you and your family, your goals and values, then applying that to a deep understanding of your industry.</p><a class="more" href="#contact">Get in touch</a></div>
+      <p>Success is founded on a long-term relationship: learning about you and your family, your goals and your values, both today and for the long term.</p>
+      <p>Then we apply that to a deep understanding of your industry, from the grant agreement to the trading window, here in San Diego where our clients live and work.</p>
     </div>
   </div>
 </section>
@@ -185,7 +197,10 @@ def home():
       <p class="lede">Three situations from our work with SpaceX employees, with the arithmetic written out.</p>
     </div>
     {cases(False)}
-    <p class="cases-foot">Different situation? Read <a href="biotech.html#cases">Joe’s 90-day clock</a> for biotech executives or <a href="engineers.html#cases">Carl’s one-time election</a> for engineers nearing retirement.</p>
+    <div class="people">
+      <a class="person" href="biotech.html#cases"><span class="tag">Biotech executives, hypothetical</span><h3>Joe’s 90-day clock</h3><p>Joe, 47, is changing companies weeks before a trial readout. His vested options expire about 90 days after his last day, and exercising before the data means paying cash and tax for shares that could fall sharply.</p><span class="more">Read Joe’s case</span></a>
+      <a class="person" href="engineers.html#cases"><span class="tag">Engineers, hypothetical</span><h3>Carl’s one-time election</h3><p>Carl, 59, has a pension that offers a lump sum or monthly income, a spouse two years younger, company stock in his 401(k), and vested RSUs he has never sold. The election is generally permanent.</p><span class="more">Read Carl’s case</span></a>
+    </div>
     <p class="fine">{SAMPLE_FINE}</p>
   </div>
 </section>
