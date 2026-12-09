@@ -3,7 +3,7 @@
 Run from anywhere: python3 tools/build_pages.py"""
 import os, html
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CONTACT_URL = "https://www.tidemarkfp.com/"   # placeholder: point at the firm's contact or scheduling page
+CONTACT_URL = "https://go.oncehub.com/Tidemark"   # the firm booking link used on tidemarkfp.com
 PHONE = "888.791.0197"
 MONTHS = "JFMAMJJASOND"
 MONTH_NAMES = ["January","February","March","April","May","June","July","August","September","October","November","December"]
@@ -23,7 +23,7 @@ def head(title, search):
 """
 
 def header(current):
-    items = [("equity.html","Equity compensation"),("biotech.html","Biotech executives"),("engineers.html","Engineers"),("team.html","Our team"),("advisors.html","For advisors")]
+    items = [("equity.html","Equity compensation"),("biotech.html","Biotech executives"),("engineers.html","Engineers"),("team.html","Our team"),("process.html","Process and fees"),("advisors.html","For advisors")]
     nav = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h==current else ""}>{t}</a>' for h,t in items)
     return f"""<header class="top" id="top">
   <div class="w">
@@ -44,7 +44,7 @@ def footer(extra=""):
     {extra}
     <p>Landscape imagery on this page is illustrative and was created with AI image tools. It does not depict a specific location, company, event, client, or outcome.</p>
     <p>Form ADV Part 2A and Form CRS are available at tidemarkfp.com and adviserinfo.sec.gov.</p>
-    <p class="pages"><a href="index.html">Home</a><a href="equity.html">Equity compensation</a><a href="biotech.html">Biotech executives</a><a href="engineers.html">Engineers</a><a href="team.html">Our team</a><a href="frank.html">Advisor page: Frank Alvarez</a><a href="advisor.html">Advisor page template</a><a href="advisors.html">For advisors</a></p>
+    <p class="pages"><a href="index.html">Home</a><a href="equity.html">Equity compensation</a><a href="biotech.html">Biotech executives</a><a href="engineers.html">Engineers</a><a href="team.html">Our team</a><a href="process.html">Process and fees</a><a href="advisors.html">For advisors</a></p>
   </div>
 </footer>
 <script src="site.js"></script>
@@ -52,7 +52,7 @@ def footer(extra=""):
 </html>
 """
 
-def contact(h2, sub, button):
+def contact(h2, sub, button, url=None, tel=None):
     return f"""<section class="contact band" id="contact" data-prog>
   <div class="bg" aria-hidden="true"><img src="img/tideline.jpg" alt="" width="2000" height="1125"></div>
   <div class="w contact-grid on-dark" style="background:none">
@@ -61,9 +61,9 @@ def contact(h2, sub, button):
       {f'<p class="lede">{sub}</p>' if sub else ''}
     </div>
     <div class="reach">
-      <a class="btn btn-light" href="{CONTACT_URL}" target="_blank" rel="noopener">{button}</a>
-      <p class="tel">{PHONE}</p>
-      <p class="note">San Diego. In person or virtual.</p>
+      <a class="btn btn-light" href="{url or CONTACT_URL}" target="_blank" rel="noopener">{button}</a>
+      <p class="tel">{tel or PHONE}</p>
+      <p class="note">San Diego and the Central Coast. In person or virtual.</p>
     </div>
   </div>
 </section>
@@ -91,7 +91,7 @@ CASES = [
 ]
 SAMPLE_FINE = "Sample numbers for illustration, based on situations we see with SpaceX employees. They are not any client’s actual position or result, and they are not a promise of any outcome. Tax figures use only the assumptions stated and will differ for you. These hypothetical situations are based on real-life examples. Names and circumstances have been changed. They are for general information only, not individual advice or recommendations. Consult your advisor about strategies appropriate for you."
 HYPO_FINE = "These hypothetical situations are based on real-life examples. Names and circumstances have been changed. They are for general information only, not individual advice or recommendations, and they are not a promise of any outcome. Consult your advisor about strategies appropriate for you."
-NONAFF = "<p>Tidemark Financial Partners and its advisors are independent of and are not affiliated with, sponsored by, or endorsed by SpaceX, Bloomberg, The New York Times, Yahoo Finance, or any other company or publication referenced on this page.</p>"
+NONAFF = "<p>Tidemark Financial Partners and its advisors are independent of and are not affiliated with, sponsored by, or endorsed by SpaceX or any other company or publication referenced on this page.</p>"
 
 def cases(full):
     out = []
@@ -160,7 +160,19 @@ def home():
   </section>
 </div>
 
-<div class="press"><div class="w"><span>Our advisors have been quoted in</span><b>Bloomberg</b><b>The New York Times</b><b>Yahoo Finance</b></div></div>
+<div class="press"><div class="w"><span>Featured on</span><b>The Wall Street Journal</b><b>Bloomberg</b><b>Forbes</b><b>U.S. News &amp; World Report</b><b>Nasdaq</b><b>Yahoo Finance</b><b>AARP</b><b>San Diego Magazine</b></div></div>
+
+<section class="band foam" id="proof">
+  <div class="w">
+    <h2 class="d2 head">What you can check before you call us.</h2>
+    <ul class="proof">
+      <li><b>$462 million</b><p>managed for clients, as reported in our Form ADV, as of December 31, 2025.</p></li>
+      <li><b>0.50% to 1.50%</b><p>a year for investment management, planning included. <a href="process.html#fees">Our fees are published</a>.</p></li>
+      <li><b>Fee-only fiduciary</b><p>Independent and SEC-registered. Our record is public at adviserinfo.sec.gov, CRD 327611.</p></li>
+      <li><b>Twelve people</b><p>CFP®, CFA®, AIF®, CDFA®, and CEPA® professionals in San Diego and the Central Coast. <a href="team.html">Meet them</a>.</p></li>
+    </ul>
+  </div>
+</section>
 
 <section class="band" id="who">
   <div class="w">
@@ -169,35 +181,14 @@ def home():
   </div>
 </section>
 
-<section class="band foam" id="about">
-  <div class="w about">
-    <h2 class="d2">We create individualized strategies because a one-size-fits-all approach does not fit everyone.</h2>
-    <div class="stack">
-      <p class="lede">Tidemark Financial Partners is an independent wealth management and comprehensive financial planning services firm. Our specialty is developing holistic plans that incorporate your unique employer benefits and equity compensation. Our team is dedicated to the specific guidance that can answer your questions and help provide your family with confidence.</p>
-      <a class="more dash" href="#contact">Get in touch</a>
-    </div>
-  </div>
-</section>
-
-<section class="on-dark manifesto" id="relationships">
-  <div class="w">
-    <h2 class="say" data-words>Relationships are the core of our business.</h2>
-    <div class="after">
-      <p>Success is founded on a long-term relationship: learning about you and your family, your goals and your values, both today and for the long term.</p>
-      <p>Then we apply that to a deep understanding of your industry, from the grant agreement to the trading window, here in San Diego where our clients live and work.</p>
-    </div>
-  </div>
-</section>
-
 <section class="band" id="team">
-  <div class="w teamrow">
-    <div class="stack">
-      <p class="tag">Our team</p>
-      <h2 class="d2 two-line">One office in San Diego. <em>Each advisor with a field they know from the inside.</em></h2>
-      <p class="lede">You work with one advisor who knows your kind of compensation, backed by the rest of the office. Every advisor has a page that says who they work with, what they charge, and who they are not the right fit for.</p>
-      <div class="cta-row"><a class="btn btn-ink" href="team.html">Meet the team</a><a class="more" href="advisors.html">Are you an advisor? See how we work</a></div>
+  <div class="w">
+    <div class="stack head">
+      <h2 class="d2 two-line">One firm. <em>Each advisor with a field they know from the inside.</em></h2>
+      <p class="lede">You work with one advisor who knows your kind of compensation. Behind them: an in-house investment desk led by a CFA® charterholder, and a client service team in San Diego and on the Central Coast.</p>
     </div>
-    <a class="face" href="frank.html"><img src="img/frank.jpg" alt="Frank Alvarez" width="900" height="1125" loading="lazy"><span><b>Frank Alvarez</b>Equity compensation. See his page</span></a>
+    {faces()}
+    <div class="cta-row" style="margin-top:36px"><a class="btn btn-ink" href="team.html">Meet the whole team</a><a class="more" href="process.html">How we work and what it costs</a></div>
   </div>
 </section>
 
@@ -217,7 +208,27 @@ def home():
   </div>
 </section>
 
-{contact('The path to your goals starts here. <em>Building your future starts now.</em>', '', 'Talk with us')}
+<section class="band foam" id="about">
+  <div class="w about">
+    <h2 class="d2">We create individualized strategies because a one-size-fits-all approach does not fit everyone.</h2>
+    <div class="stack">
+      <p class="lede">Tidemark Financial Partners is an independent wealth management and comprehensive financial planning services firm. Our specialty is developing holistic plans that incorporate your unique employer benefits and equity compensation. Our team is dedicated to the specific guidance that can answer your questions and help provide your family with confidence.</p>
+      <a class="more dash" href="#contact">Get in touch</a>
+    </div>
+  </div>
+</section>
+
+<section class="on-dark manifesto" id="relationships">
+  <div class="w">
+    <h2 class="say" data-words>Relationships are the core of our business.</h2>
+    <div class="after">
+      <p>Success for our clients takes a long-term relationship: learning about you and your family, your goals and your values, both today and for the long term.</p>
+      <p>Then we apply that relationship to a deep understanding of your specific industry. Whatever stage of life you are in, we can help you define where you are today and where you see yourself tomorrow.</p>
+    </div>
+  </div>
+</section>
+
+{contact('The path to your goals starts here. <em>Building your future starts now.</em>', '', 'Book a call')}
 </main>
 """ + footer(NONAFF)
 
@@ -484,7 +495,7 @@ ENGINEERS = dict(key="engineers", file="engineers.html", title="Tidemark Enginee
  reads=["Managing your retirement budget","Optimization tips for your RMDs"])
 
 
-# ------------------------------------------------------------------ team, advisor template, for advisors
+# ------------------------------------------------------------------ team, advisor pages, process and fees, for advisors
 def opener(tag, h1, lede, ctas, side=""):
     return f"""<section class="eh" data-lead>
   <div class="w">
@@ -499,137 +510,214 @@ def opener(tag, h1, lede, ctas, side=""):
 </section>
 """
 
-def slot(q): return f'<span class="slot">From question {q}</span>'
-STD = '<span class="slot std">Same on every advisor page</span>'
+OFFICE = "858.925.8000"
+# Roster, titles, credentials and facts are taken from tidemarkfp.com/team. Short text is condensed from each person's published bio.
+TEAM = [
+ dict(slug="tyler-abney", img="tyler", name="Tyler Abney", creds="CFP®, AIF®", title="Managing Partner", ext="101", book="https://go.oncehub.com/tylerabneycfp",
+      focus="Biotech executives and educators",
+      line="Tyler leads financial planning at Tidemark. He works with biotech executives and educators, and his specialty is stock option strategy: RSUs, ESPPs, and non-qualified options.",
+      works=["Biotech and life science executives","Stock options, RSUs, and ESPPs","Concentrated stock and 10b5-1 plans","Educators with CalSTRS and CalPERS pensions"],
+      bio=["Tyler co-founded Tidemark with Josh Stipcich. He completed the CFP® certification program at Boston University and became a branch manager at 25.",
+           "He and his wife, Ashley, are San Diego natives raising two sons, Jackson and Hudson."],
+      award=True, pages=[("biotech.html","Biotech executives")]),
+ dict(slug="josh-stipcich", img="josh", name="Joshua Stipcich", creds="AIF®", title="Chief Operating Officer", ext="102", book="https://go.oncehub.com/JoshuaStipcich",
+      focus="Firm strategy and advisor recruiting",
+      line="Josh co-founded Tidemark with Tyler Abney. He runs growth strategy, business development, and advisor recruiting.",
+      works=["Advisors at a wirehouse, an independent broker-dealer, or another RIA","Advisors who want to grow without giving up independence","Firm operations and growth"],
+      bio=["Over more than 15 years, Josh and Tyler have built a platform for advisors: in-house investment management, administrative support, office space, technology, compliance, and marketing.",
+           "His view of the business is the firm’s name: a rising tide lifts all boats."],
+      pages=[("advisors.html","For advisors")]),
+ dict(slug="lisa-aoki", img="lisa", name="Lisa Aoki", creds="CFA®", title="Investment Operations Director", ext="107", book="https://go.oncehub.com/LisaAoki",
+      focus="Portfolios, research, and trading",
+      line="Lisa manages Tidemark’s portfolios, leads market research and analysis, and executes client trades.",
+      works=["Portfolio management","Market research and analysis","Trading"],
+      bio=["Lisa joined Tidemark from its internship program after earning her degree in financial planning at San Diego State. She later completed a Master’s in Finance at the University of San Diego. She is a CFA® charterholder and a member of CFA Society San Diego.",
+           "Outside of work: fitness, cooking, and time with friends and family."]),
+ dict(slug="frank-alvarez", img="frank", name="Frank Alvarez", creds="", title="Financial Consultant", ext="103", book="https://go.oncehub.com/frankalvarez", lic="0K24176",
+      focus="Equity compensation and engineers",
+      line="Frank works with people paid in equity: RSUs, ISOs, tender offers, and lockups, and the tax dates attached to each. He also plans for engineers approaching retirement.",
+      works=["RSUs, ISOs, and the alternative minimum tax","Tender offers and lockups at private companies","Engineers: pensions, 401(k)s, and retirement dates"],
+      bio=["Frank likes math and detail, which is why he works with people who want to see the numbers behind a recommendation. He earned his degree in economics at San Diego State and works in English and Spanish.",
+           "He volunteers with his church’s ministry for the homeless."],
+      pages=[("frank.html","Frank’s longer page on equity compensation"),("equity.html","Equity compensation"),("engineers.html","Engineers")]),
+ dict(slug="jared-redfield", img="jared", name="Jared Redfield", creds="", title="Financial Consultant", ext="106", book="https://go.oncehub.com/JaredRedfield", lic="4058183",
+      focus="Tech employees and new wealth",
+      line="Jared works with tech employees and their families, where benefits are complicated and net worth can move quickly.",
+      works=["Employer stock plans and stock options","Inheritance and new wealth","Retirement planning"],
+      bio=["Jared builds each plan around the person first, then layers in what a tech employer offers: stock plans, options, and benefits. He also helps families through inheritance and retirement.",
+           "He is active in the San Diego community he serves."],
+      pages=[("equity.html","Equity compensation")]),
+ dict(slug="brad-duerks", img="brad", name="Brad Duerks", creds="", title="Financial Consultant", ext="", tel="888.791.0197 ext. 109", book="https://go.oncehub.com/bradduerks", lic="0D34302",
+      focus="Families in the Inland Empire",
+      line="Brad serves clients in the Inland Empire. He has worked in financial services continuously since 2001.",
+      works=["Families and individuals in the Inland Empire","Retirement planning","Investment management"],
+      bio=["“I was taught very early on that you can live the life you want to live if you plan for the things you want to do and have.” Brad grew up in Redding and earned his finance degree at San Diego State.",
+           "He and his wife, Alicia, have three children. He coaches youth soccer and baseball."]),
+ dict(slug="anthony-mclean", img="anthony", name="Anthony McLean", creds="CDFA®, CPFA®", title="Financial Consultant", ext="104", book="https://go.oncehub.com/AnthonyMcLean", lic="0G65930",
+      focus="Divorce and major life transitions",
+      line="Anthony helps people with the financial questions that come with divorce and other major life transitions.",
+      works=["Divorce: before, during mediation or litigation, and after the decree","Major life transitions","Retirement and estate planning"],
+      bio=["Anthony went through an amicable divorce that still left financial questions unanswered. He earned the Certified Divorce Financial Analyst® designation so other people would have someone to ask.",
+           "He is a San Diego native who came home after Southern Illinois University."]),
+ dict(slug="adam-mcmillian", img="adam", name="Adam McMillian", creds="CEPA®", title="Financial Advisor", ext="", book="", 
+      focus="Owners of trade businesses",
+      line="Adam plans for blue-collar business owners: building, protecting, and eventually handing over the wealth tied up in a trade business.",
+      works=["Exit planning for trade and blue-collar businesses","Irregular cash flow","Valuations that depend on the owner"],
+      bio=["Before financial planning, Adam worked in the tree and grading industry, so he knows the trades from the job site. He is a Certified Exit Planning Advisor and a 2023 graduate of Greensboro College.",
+           "He is a Ravens, Yankees, and Wake Forest fan."]),
+ dict(slug="giovanna-leyva", img="giovanna", name="Giovanna Leyva", creds="CFP®", title="Associate Financial Consultant", ext="107", book="https://go.oncehub.com/GiovannaLeyva",
+      focus="Planning and client service",
+      line="Giovanna builds financial plans and manages key client service matters, so questions get answered and things get done.",
+      works=["Retirement planning","Tax-efficient wealth transfer","Investment management"],
+      bio=["Giovanna was born and raised in San Diego. She earned her degree in financial services and a certificate in personal financial planning at San Diego State.",
+           "Outside of work: family, time outdoors, and fitness."]),
+]
+STAFF = [("lillie","Lillie Brown","Client Service Associate"),("dylan","Dylan Maiorano","Client Service Associate"),("brionna","Brionna Parker","Client Services Associate and marketing lead")]
+FORBES = "Tyler was named to the 2024 Forbes/SHOOK Best-in-State Wealth Advisors list. The ranking, developed by SHOOK Research, is based on in-person and telephone due diligence meetings and an algorithm that includes client retention, industry experience, review of compliance records, firm nominations, assets under management, and revenue generated for the firm. Portfolio performance is not a criterion. Neither Forbes nor SHOOK Research receives a fee in exchange for rankings. Rankings are not a guarantee of future performance and may not represent any one client’s experience."
+
+def full(p): return p["name"] + (", " + p["creds"] if p["creds"] else "")
+def first(p): return p["name"].split()[0].replace("Joshua","Josh")
+def phone(p): return p.get("tel") or (f'{OFFICE} ext. {p["ext"]}' if p["ext"] else OFFICE)
+
+def faces():
+    return '<ul class="faces">' + "".join(f'<li><a href="{p["slug"]}.html"><img src="img/team/{p["img"]}.jpg" alt="" width="600" height="800" loading="lazy"><b>{p["name"]}</b><span>{p["focus"]}</span></a></li>' for p in TEAM) + '</ul>'
 
 def team():
-    def card(name, role, text, href="", img="", todo=False):
-        pic = f'<img src="{img}" alt="{name}" width="900" height="1125" loading="lazy">' if img else f'<span class="mono" aria-hidden="true">{"".join(w[0] for w in name.split()[:2]) if not todo else "+"}</span>'
-        link = f'<a class="more" href="{href}">See {name.split()[0]}’s page</a>' if href else '<span class="note">Page to be built from the questionnaire</span>'
-        return f'<li class="member{" todo" if todo else ""}">{pic}<div><h3>{name}</h3><p class="tag">{role}</p><p>{text}</p>{link}</div></li>'
-    people = card("Frank Alvarez","Financial consultant","Equity-compensated professionals: RSUs, ISOs, tender offers, lockups, and the tax dates attached to each.","frank.html","img/frank.jpg")
-    people += card("Tyler Abney","Principal","Focus and short description from Tyler’s questionnaire.")
-    people += card("Josh Stipcich","Principal","Focus and short description from Josh’s questionnaire.")
-    for i in range(6): people += card("Advisor name","Title","Who they work with, in one sentence, from question 2 of the questionnaire.",todo=True)
-    return head("Tidemark Team Page","Draft team page for Tidemark Financial Partners in San Diego: how the office works, a card for each advisor that links to an advisor page built on one shared template, and the people behind operations and compliance.") + header("team.html") + "<main>" + opener("Our team","The people you will actually talk to. <em>In one office in San Diego.</em>","Tidemark is an independent, fee-only firm. You work with one advisor who knows your kind of compensation, and the rest of the office stands behind that advisor: planning, trading, operations, and a compliance officer down the hall.",'<a class="btn btn-light" href="#people">Meet the advisors</a><a class="more" href="advisors.html">For advisors</a>') + f"""
-<div class="trust"><div class="w"><b>Fee-Only · Fiduciary · Independent</b><span>Scope and fees in writing before you decide.</span><span>We do not disclose who our clients are.</span></div></div>
-
-<section class="band" id="how">
-  <div class="w">
-    <div class="stack head"><p class="tag">How the office works</p><h2 class="d2">A specialist in front. A whole office behind.</h2></div>
-    <ul class="tri" style="margin-top:clamp(36px,4.5vw,56px)">
-      <li><h2>One advisor, one field</h2><p>Each advisor leads with the group they know best: equity-compensated tech professionals, biotech executives, engineers. Their page says so in plain terms.</p></li>
-      <li><h2>Shared process</h2><p>Every plan starts from your documents, puts each date on one calendar, and ends in written decisions. That part does not change with the advisor.</p></li>
-      <li><h2>Compliance in the building</h2><p>Our chief compliance officer reviews what we publish and how we work. Client names, holdings, and circumstances stay confidential.</p></li>
-    </ul>
-  </div>
-</section>
+    cards = "".join(f'<li class="member"><a class="pic" href="{p["slug"]}.html" tabindex="-1" aria-hidden="true"><img src="img/team/{p["img"]}.jpg" alt="" width="600" height="800" loading="lazy"></a><div><h3>{full(p)}</h3><p class="tag">{p["title"]}</p><p>{p["focus"]}.</p><a class="more" href="{p["slug"]}.html">About {first(p)}</a></div></li>' for p in TEAM)
+    staff = "".join(f'<li class="member"><img src="img/team/{i}.jpg" alt="" width="600" height="800" loading="lazy"><div><h3>{n}</h3><p class="tag">{r}</p></div></li>' for i,n,r in STAFF)
+    return head("Tidemark Team Page","Draft team page for Tidemark Financial Partners: the twelve people on the team from the firm's live site, with headshots, titles and credentials, and a short page for each advisor.") + header("team.html") + "<main>" + opener("Our team","Twelve people. <em>Each with a field they know well.</em>","You work with one advisor who knows your kind of situation. Behind that advisor: an in-house investment desk led by a CFA® charterholder, a planning team, and client service staff who answer the phone.",'<a class="btn btn-light" href="#people">Meet the team</a><a class="more" href="process.html">How we work and what it costs</a>') + f"""
+<div class="trust"><div class="w"><b>Fee-Only · Fiduciary · Independent</b><span>San Diego and the Central Coast</span><span>Scope and fees in writing before you decide</span></div></div>
 
 <section class="band foam" id="people">
   <div class="w">
-    <div class="stack head"><p class="tag">Advisors</p><h2 class="d2 two-line">Find the advisor who works with people like you. <em>Then read their page.</em></h2><p class="lede">Each card opens a page built on the same layout: who the advisor works with, the decisions they help with, how they charge, and who they are not the right fit for.</p></div>
-    <ul class="members">{people}</ul>
-    <p class="fine">Mockup note: names, titles and the number of advisor cards are placeholders until the roster and headshots are supplied. Only Frank Alvarez’s page is built. See the <a href="advisor.html">advisor page template</a>.</p>
+    <div class="stack head"><h2 class="d2">Advisors and leadership</h2><p class="lede">Find the person who works with people like you. Each has a short page and a calendar link.</p></div>
+    <ul class="members three">{cards}</ul>
   </div>
 </section>
 
 <section class="band" id="office">
   <div class="w">
-    <div class="stack head"><p class="tag">Operations and compliance</p><h2 class="d2">The people who keep the promises on the calendar.</h2></div>
-    <ul class="members small"><li class="member"><span class="mono" aria-hidden="true">JR</span><div><h3>Jessica Roeper</h3><p class="tag">Chief Compliance Officer</p><p>Reviews everything the firm publishes before it is used.</p></div></li><li class="member todo"><span class="mono" aria-hidden="true">+</span><div><h3>Team member</h3><p class="tag">Role</p><p>Client service, planning, and operations staff go here.</p></div></li></ul>
+    <div class="stack head"><h2 class="d2">Client service</h2><p class="lede">The people who open accounts, move money when you ask, and make sure a question gets an answer.</p></div>
+    <ul class="members three staff">{staff}</ul>
   </div>
 </section>
 
-{contact('Not sure who to talk to? <em>Start with one call.</em>', 'Tell us where you work and what changed. We will point you to the advisor who handles it.', 'Talk with us')}
+{contact('Not sure who to talk to? <em>Start with one call.</em>', 'Tell us where you work and what changed. We will point you to the advisor who handles it.', 'Book a call')}
 </main>
 """ + footer()
 
-def advisor_template():
-    side = '<figure class="ph"><span>Headshot</span><figcaption><b>[Advisor name, credentials]</b>[Title], [City]</figcaption></figure>'
-    return head("Tidemark Advisor Page Template","Draft advisor page template for Tidemark Financial Partners. It shows every section of an advisor page, which sections are filled from the ten-question advisor questionnaire, and which are the same for every advisor.") + header("") + "<main>" + opener(f'[Advisor name], Tidemark Financial Partners {slot(1)}', f'[What changed for your main client.] <em>[What they need to decide now.]</em>', f'I help [job or role] at [type of employer] who are dealing with [the situation]. {slot(2)}', '<a class="btn btn-light" href="#contact">Book a call</a><a class="more" href="frank.html">See a finished page: Frank Alvarez</a>', side) + f"""
-<div class="trust"><div class="w"><b>Fee-Only · Fiduciary · Independent</b><span>Scope and fees in writing before you decide.</span><span>We do not disclose who our clients are.</span></div></div>
+def advisor(p):
+    f = first(p)
+    book = p["book"] or CONTACT_URL
+    side = f'<figure class="portrait"><img src="img/team/{p["img"]}.jpg" alt="{p["name"]}" width="600" height="800"></figure>'
+    works = "".join(f"<li>{w}</li>" for w in p["works"])
+    links = "".join(f'<a class="more" href="{h}">{t}</a>' for h,t in p.get("pages",[]))
+    award = f'<div class="award"><h3 class="d3">Recognition</h3><p class="fine">{FORBES}</p><p class="fine"><b>Before publication:</b> add the date the ranking was issued and the period it covers, and confirm whether any fee was paid to use it.</p></div>' if p.get("award") else ""
+    lic = f'<p class="fine">CA Insurance Lic. #{p["lic"]}</p>' if p.get("lic") else ""
+    return head(f"Tidemark Advisor Page: {p['name']}", f"Draft advisor page for {full(p)}, {p['title']} at Tidemark Financial Partners: who {f} works with, a short biography, and a link to book a call.") + header("team.html") + "<main>" + opener(f'{p["title"]}, Tidemark Financial Partners', full(p), p["line"], f'<a class="btn btn-light" href="{book}" target="_blank" rel="noopener">Book a call with {f}</a><span class="tel-inline">{phone(p)}</span>', side) + f"""
+<section class="band foam">
+  <div class="w bio">
+    <div class="stack">
+      <h2 class="d3">{f} works with</h2>
+      <ul class="ticks">{works}</ul>
+      {f'<div class="linkrow">{links}</div>' if links else ''}
+    </div>
+    <div class="stack">
+      <h2 class="d3">About {f}</h2>
+      {"".join(f'<p class="lede">{b}</p>' for b in p["bio"])}
+      {lic}
+    </div>
+  </div>
+  {f'<div class="w">{award}</div>' if award else ''}
+</section>
 
-<section class="band"><div class="w">
-  <div class="guide"><h2 class="d3">How this template works</h2><p>Each advisor answers ten questions in about ten minutes. Every block below is marked with the question that fills it, or marked as the same on every page. The finished example is <a href="frank.html">Frank Alvarez’s page</a>. Every page goes to compliance for approval before it is published.</p></div>
-</div></section>
+<section class="band tint">
+  <div class="w">
+    <ul class="tri">
+      <li><h2>Fiduciary</h2><p>Tidemark is a fee-only, independent, SEC-registered investment adviser.</p></li>
+      <li><h2>Fees in writing</h2><p>Investment management is 0.50% to 1.50% a year, planning included. <a href="process.html#fees">See the fee page</a>.</p></li>
+      <li><h2>A team behind {f}</h2><p>In-house portfolio management, planning, and client service. <a href="team.html">Meet the team</a>.</p></li>
+    </ul>
+  </div>
+</section>
 
-<section class="band foam"><div class="w">
-  <div class="stack head"><p class="tag">Where you may be starting from {slot(5)}</p><h2 class="d2">Three reasons people call me.</h2></div>
-  <ul class="tri" style="margin-top:clamp(36px,4.5vw,56px)"><li><h2>[Trigger one]</h2><p>For example: company stock, RSUs, or options.</p></li><li><h2>[Trigger two]</h2><p>For example: a job change or layoff.</p></li><li><h2>[Trigger three]</h2><p>For example: a tax bill they did not expect.</p></li></ul>
-</div></section>
+{contact(f'Talk with {f}. <em>A first call, no pitch.</em>', 'Bring your questions. You will leave knowing whether we are the right fit.', f'Book a call with {f}', book, phone(p))}
+</main>
+""" + footer()
 
-<section class="band"><div class="w">
-  <div class="stack head"><p class="tag">Who I help {slot("2, 3 and 4")}</p><h2 class="d2">[Main client group, in their own words.]</h2><p class="lede">I also work with [second group, optional]. Many of the people I work with are at [up to three employers or industries, only where the advisor has clients today].</p></div>
-</div></section>
+STEPS6 = [("Meet and greet","Meet your specialist and tell us what is going on."),("Explore","What matters to you, what your life will look like, and what it will take to pay for it."),("Get organized","We gather the documents: grant agreements, statements, plan documents, tax returns."),("Analyze","Behind the scenes, our team reviews what you have, the risks you carry, and a strategy for your goals."),("Implement","We present the plan and answer every question. When you are comfortable, we put it into effect."),("Monitor","Markets and lives change. We review on a set schedule and adjust.")]
+ASKS = [("Are you a fiduciary all the time?","Yes. Tidemark is a fee-only, independent registered investment adviser."),
+        ("How are you paid?","By the fees on this page, agreed in writing before you start. The details are in our Form ADV Part 2A."),
+        ("Who holds my money?","A third-party custodian. Tidemark never takes possession of client funds or securities."),
+        ("Who manages the portfolio?","Our own investment desk, led by Lisa Aoki, CFA®. Portfolios, research, and trading are done in house."),
+        ("Have you seen my situation before?","Our advisors are organized by profession, so you talk to the person who handles compensation like yours."),
+        ("What is your record?","It is public. Look up Tidemark, CRD 327611, at adviserinfo.sec.gov.")]
 
-<section class="band tint"><div class="w">
-  <div class="stack head"><p class="tag">What I help decide {slot(6)}</p><h2 class="d2">The three decisions I help with most.</h2></div>
-  <ol class="steps" data-prog="draw" data-steps="li" style="grid-template-columns:repeat(3,minmax(0,1fr))"><li><h3 class="d3">[Decision one]</h3><p>One or two sentences in the client’s language.</p></li><li><h3 class="d3">[Decision two]</h3><p>One or two sentences in the client’s language.</p></li><li><h3 class="d3">[Decision three]</h3><p>One or two sentences in the client’s language.</p></li></ol>
-  <div class="prompt"><p>The mistake I see most: [what people in this group get wrong before they hire the advisor]. {slot(7)}</p><a class="btn btn-ink" href="#contact">Book a call</a></div>
-</div></section>
+def process():
+    steps = "".join(f'<li><h3 class="d3">{t}</h3><p>{d}</p></li>' for t,d in STEPS6)
+    asks = "".join(f'<div><dt>{q}</dt><dd>{a}</dd></div>' for q,a in ASKS)
+    return head("Tidemark Process and Fees Page","Draft process and fees page for Tidemark Financial Partners: the six-step Tidemark Process, the published fee ranges for financial planning and investment management, and six questions to ask any advisor with Tidemark's answers.") + header("process.html") + "<main>" + opener("How we work and what it costs","Six steps, written down. <em>Fees you can read before you call.</em>","You should not have to book a meeting to find out what an advisor charges. Ours are on this page.",'<a class="btn btn-light" href="#fees">See the fees</a><a class="more" href="#steps">See the six steps</a>') + f"""
+<div class="trust"><div class="w"><b>Fee-Only · Fiduciary · Independent</b><span>Scope and fees in writing before you decide</span></div></div>
 
-<section class="band foam"><div class="w">
-  <div class="stack head"><p class="tag">An honest filter {slot(9)}</p><h2 class="d2">Who this is for, and who it is not.</h2></div>
-  <div class="gaps"><article class="gap"><h3>You are a good fit if</h3><p>[The advisor’s own words.]</p></article><article class="gap" style="border-top-color:var(--mist)"><h3>I am probably not the right advisor if</h3><p>[The advisor’s own words.]</p></article></div>
-</div></section>
+<section class="band foam" id="fees">
+  <div class="w">
+    <div class="stack head"><h2 class="d2 two-line">Two ways to work with us. <em>Both priced in the open.</em></h2></div>
+    <div class="gaps fees">
+      <article class="gap"><h3>Investment management</h3><p class="price">0.50% to 1.50% <small>a year</small></p><p>Based on the size and complexity of what we manage. Ongoing financial planning is included, along with your equity compensation, tax, and retirement planning.</p></article>
+      <article class="gap"><h3>Financial planning only</h3><p class="price">$800 to $10,000 <small>flat fee</small></p><p>A written plan, with no requirement to move your investments. An estate planning service is $2,000. Planning fees may be waived for clients with more than $500,000 managed by us.</p></article>
+    </div>
+    <p class="fine">Fee ranges are those published on tidemarkfp.com. Your fee is set in your client agreement. Under our Form ADV Part 2A, Item 5, asset-based fees do not exceed 2.00% a year, are billed quarterly in advance, and are negotiable. You also pay costs charged by others, such as custodial and transaction fees and the internal expenses of mutual funds and ETFs. Some Tidemark advisors are licensed insurance agents and receive commissions on insurance they sell, which is a conflict of interest; you are never obligated to buy insurance through us. Tidemark does not charge performance-based fees.</p>
+  </div>
+</section>
 
-<section class="band"><div class="w">
-  <div class="stack head"><p class="tag">What working together looks like {STD}</p><h2 class="d2">Four steps, the same for every client.</h2></div>
-  <ol class="steps" data-prog="draw" data-steps="li"><li><h3 class="d3">A first call</h3><p>What changed, what is coming, and whether we are the right fit. No pitch.</p></li><li><h3 class="d3">We read the documents</h3><p>Grant agreements, statements, plan documents, last year’s return.</p></li><li><h3 class="d3">We build the calendar</h3><p>Every date and deadline on one page, with estimates beside it.</p></li><li><h3 class="d3">You decide in advance</h3><p>Written decisions, revisited on a set rhythm.</p></li></ol>
-</div></section>
+<section class="band" id="steps">
+  <div class="w">
+    <div class="stack head"><h2 class="d2">The Tidemark Process</h2><p class="lede">Six steps, the same for every client, so that every part of your financial life ends up in one plan.</p></div>
+    <ol class="steps six" data-prog="draw" data-steps="li">{steps}</ol>
+  </div>
+</section>
 
-<section class="band tint"><div class="w">
-  <div class="stack head"><p class="tag">Fees {slot(8)}</p><h2 class="d2">What it costs, said plainly.</h2><p class="lede">Either the advisor’s own minimums: planning fee $[amount], minimum assets $[amount]. Or, if the advisor prefers not to show numbers: “We will discuss fees on the first call.”</p><p class="note">Fee language on every page must match Form ADV Part 2A, Item 5. {STD}</p></div>
-</div></section>
+<section class="band tint" id="ask">
+  <div class="w">
+    <div class="stack head"><h2 class="d2 two-line">Six questions to ask any advisor. <em>And our answers.</em></h2></div>
+    <dl class="asks">{asks}</dl>
+    <p class="fine">Registration with the SEC does not imply a certain level of skill or training.</p>
+  </div>
+</section>
 
-<section class="band foam"><div class="w about">
-  <div class="stack"><p class="tag">About {slot(10)}</p><h2 class="d2">[Why the advisor works with this group, in two sentences.]</h2></div>
-  <div class="stack"><p class="lede">[Family and what the advisor does outside work, in one sentence.]</p><p class="lede"><em>“[One thing the advisor believes about money, optional.]”</em></p><p class="note">Press, articles and awards are listed here only when the advisor supplies links and compliance approves them.</p></div>
-</div></section>
-
-{contact('[A closing line in the advisor’s voice.] <em>[The next step.]</em>', 'The button uses the advisor’s own booking link and direct phone number, sent with the questionnaire.', 'Book a call')}
+{contact('Step one is a conversation. <em>It costs nothing.</em>', 'A first call with the advisor who handles situations like yours.', 'Book a call')}
 </main>
 """ + footer()
 
 def for_advisors():
-    side = '<ul class="facts-card"><li><b>Fee-only</b>Independent, SEC-registered investment adviser</li><li><b>San Diego</b>One office, in person and virtual clients</li><li><b>Three specialties</b>Equity compensation, biotech executives, engineers</li><li><b>Compliance in house</b>A chief compliance officer on the team</li></ul>'
-    return head("Tidemark For Advisors Page","Draft For advisors page for Tidemark Financial Partners in San Diego, for advisors on the team and advisors considering joining: what a specialist practice looks like here, the advisor page each person gets, what the firm handles, and how to start a confidential conversation.") + header("advisors.html") + "<main>" + opener("For advisors","You already know who you serve best. <em>Build the practice around them.</em>","Tidemark is an independent, fee-only firm in San Diego built around specialties: equity compensation, biotech executives, engineers. This page is for the advisors on our team and for advisors thinking about where their practice belongs next.",'<a class="btn btn-light" href="#contact">Start a confidential conversation</a><a class="more" href="#page">See the page you would get</a>', side) + f"""
+    side = '<ul class="facts-card"><li><b>In-house investment management</b>A CFA® charterholder runs portfolios, research, and trading</li><li><b>Compliance and marketing</b>Handled by the firm, with your own page on this site</li><li><b>Office space and technology</b>San Diego and the Central Coast</li><li><b>Independence</b>Scale without giving it up</li></ul>'
+    return head("Tidemark For Advisors Page","Draft For advisors page for Tidemark Financial Partners, for advisors considering joining from a wirehouse, independent broker-dealer or another RIA: what the firm provides, the advisor page each person gets, and how to start a confidential conversation with Josh Stipcich.") + header("advisors.html") + "<main>" + opener("For advisors","Build smarter. <em>Not alone.</em>","Over more than 15 years we have built a platform for advisors who want to scale without giving up independence. Whether you are at a wirehouse, an independent broker-dealer, or another RIA, this page is for you.",'<a class="btn btn-light" href="https://go.oncehub.com/JoshuaStipcich" target="_blank" rel="noopener">Talk with Josh, confidentially</a><a class="more" href="#platform">See what the firm handles</a>', side) + f"""
 <div class="trust"><div class="w"><b>Fee-Only · Fiduciary · Independent</b><span>Registration does not imply a certain level of skill or training.</span></div></div>
 
-<section class="band"><div class="w">
-  <div class="stack head"><p class="tag">Why a specialty</p><h2 class="d2">A client with a tender offer closing in twenty days does not want a generalist.</h2><p class="lede">The people we work for are paid in ways that come with rules and dates. They can tell in one conversation whether an advisor has seen their situation before. So the firm is organized the way they look for help: by profession, in their language.</p></div>
-  <ul class="qs" data-prog="draw" data-steps="li"><li>You pick the group you know from the inside, and your page leads with it.</li><li>The profession pages on this site send that group to the advisor who handles it.</li><li>You write the plan. Trading, operations, and compliance are handled by the office.</li><li>Colleagues down the hall work on the same problems: ISOs, 10b5-1 plans, pension elections.</li></ul>
-</div></section>
-
-<section class="band foam" id="page"><div class="w about">
-  <div class="stack"><p class="tag">Your page</p><h2 class="d2 two-line">Ten questions, about ten minutes. <em>Your own page on the firm’s site.</em></h2><p class="lede">Every advisor gets a page on the same layout as Frank Alvarez’s: who you help, the decisions you help with, the mistake you see most, your fees, who you are not the right fit for, and your own booking link. You answer a short questionnaire, we build the page, and compliance approves it before it is published.</p><div class="cta-row"><a class="btn btn-ink" href="advisor.html">See the template</a><a class="more" href="frank.html">See a finished page</a></div></div>
-  <ol class="ten"><li>You: name, credentials, title, city</li><li>Your main client</li><li>Your second group</li><li>Where your clients work</li><li>What makes them call you</li><li>The three decisions you help with most</li><li>The mistake you see most</li><li>Your fees</li><li>Fit, and who is not a fit</li><li>About you</li></ol>
-</div></section>
-
-<section class="band tint"><div class="w">
-  <div class="stack head"><p class="tag">What the firm handles</p><h2 class="d2">So your week is spent with clients.</h2></div>
+<section class="band" id="platform"><div class="w">
+  <div class="stack head"><h2 class="d2 two-line">You bring the client relationships. <em>We carry the rest.</em></h2></div>
   <div class="gaps">
-    <article class="gap"><h3>Compliance that answers</h3><p>A chief compliance officer on the team reviews advertising, pages, and posts before they go out, so you know where the line is before you write.</p></article>
-    <article class="gap"><h3>Custody and operations</h3><p>Client accounts are held at third-party custodians. Account opening, money movement, and trading follow one office process.</p></article>
-    <article class="gap"><h3>A shared planning process</h3><p>Documents first, every date on one calendar, decisions in writing. Clients get the same standard whichever advisor they work with.</p></article>
-    <article class="gap"><h3>Marketing built around your field</h3><p>Profession pages, case studies with the arithmetic written out, and your own advisor page, all in the language your clients use.</p></article>
+    <article class="gap"><h3>In-house investment management</h3><p>Portfolios, research, and trading are run by our investment desk, so your week is spent with clients.</p></article>
+    <article class="gap"><h3>Administrative support</h3><p>Account opening, money movement, and client service follow one office process, with people who do it every day.</p></article>
+    <article class="gap"><h3>Compliance and marketing</h3><p>Compliance reviews what you publish before it goes out. Marketing builds around your specialty, including your own page on this site.</p></article>
+    <article class="gap"><h3>Office space and technology</h3><p>A desk in San Diego or on the Central Coast, and the planning, CRM, and reporting tools already set up.</p></article>
   </div>
 </div></section>
 
-<section class="band"><div class="w">
-  <div class="stack head"><p class="tag">Questions advisors ask us</p><h2 class="d2">We will answer these on the first call.</h2><p class="lede">They are better answered in conversation than on a web page, and the answers depend on your practice.</p></div>
-  <ul class="qs" data-prog="draw" data-steps="li"><li>How are advisors paid, and what does the path forward look like?</li><li>What happens to the client relationships I already have?</li><li>Which custodians and planning tools would I use?</li><li>How much of my own marketing can I do, and how fast does compliance turn it around?</li><li>Is there room for a specialty the firm does not have yet?</li><li>What does the first ninety days look like?</li></ul>
-  <p class="fine">Mockup note: the principals should confirm or replace everything on this page, especially compensation, ownership, transition terms, custodians and tools. Nothing here is an offer of employment.</p>
+<section class="band foam" id="page"><div class="w about">
+  <div class="stack"><h2 class="d2 two-line">A specialty, a short page, <em>and your own calendar link.</em></h2><p class="lede">Clients find us by profession: equity compensation, biotech, engineering. Each advisor has a short page that says who they work with, and a button that books straight onto their calendar.</p><div class="cta-row"><a class="btn btn-ink" href="team.html">See the team’s pages</a></div></div>
+  <div class="stack"><p class="lede"><em>“A rising tide lifts all boats.”</em></p><p>Josh Stipcich, Chief Operating Officer, runs advisor recruiting. Compensation, transition terms, and what happens to your existing clients depend on your practice, so those are answered in conversation, not on a web page.</p><a class="more" href="josh-stipcich.html">About Josh</a></div>
 </div></section>
 
-{contact('If your clients are paid in equity, <em>we should talk.</em>', 'Conversations are confidential. Call the office or use the button and ask for one of the principals.', 'Start a confidential conversation')}
+{contact('Thinking about where your practice belongs next? <em>Start with a quiet conversation.</em>', 'Conversations are confidential.', 'Talk with Josh', "https://go.oncehub.com/JoshuaStipcich", OFFICE + " ext. 102")}
 </main>
-""" + footer()
+""" + footer('<p>This page is not an offer of employment. Terms are set out in a written agreement.</p>')
 
 if __name__ == "__main__":
     out = {"index.html": home()}
     for p in (EQUITY, BIOTECH, ENGINEERS): out[p["file"]] = page(p)
-    out["team.html"] = team(); out["advisor.html"] = advisor_template(); out["advisors.html"] = for_advisors()
+    out["team.html"] = team(); out["process.html"] = process(); out["advisors.html"] = for_advisors()
+    for p in TEAM: out[p["slug"] + ".html"] = advisor(p)
     for name, text in out.items():
         open(os.path.join(ROOT, name), "w").write(text)
         print(name, len(text))
