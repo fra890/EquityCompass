@@ -10,6 +10,7 @@ import { mkdirSync } from "node:fs";
 import path from "node:path";
 import { bundle } from "@remotion/bundler";
 import { renderStill, selectComposition } from "@remotion/renderer";
+import * as conc from "../src/concentration/timeline";
 import * as door from "../src/doorSticker/timeline";
 import * as espp from "../src/espp/timeline";
 import * as iso from "../src/timeline";
@@ -20,6 +21,7 @@ const VIDEOS = {
   door: { comp: "DoorSticker", prefix: "door_sticker_", t: door },
   log: { comp: "WorkLog", prefix: "work_log_", t: log },
   espp: { comp: "Espp", prefix: "espp_", t: espp },
+  conc: { comp: "Concentration", prefix: "concentration_", t: conc },
 } as const;
 
 const main = async () => {

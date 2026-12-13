@@ -1,6 +1,6 @@
 # Explainer videos (Remotion)
 
-Four animated explainers for native LinkedIn posting, sharing one set of style components
+Five animated explainers for native LinkedIn posting, sharing one set of style components
 (paper background, highlighter swipe, caption system, end card, disclosure card).
 Captions are burned in; there is no narration.
 
@@ -8,8 +8,33 @@ Captions are burned in; there is no narration.
 2. **Loaded to the door sticker** (`DoorSticker4x5`, `DoorSticker1x1`) — source in `src/doorSticker/`, ~90s.
 3. **Work log** (`WorkLog4x5`, `WorkLog1x1`) — what a few months of work for one couple were; source in `src/workLog/`, ~90s.
 4. **ESPP dispositions** (`Espp4x5`, `Espp1x1`) — selling early vs waiting, the formulas for each, where they differ, and the result in dollars; source in `src/espp/`, ~90s.
+5. **Concentrated stock** (`Concentration4x5`, `Concentration1x1`) — a hypothetical $3M single-stock position and four ways to handle it (sell, collar, box-spread borrowing, long-short); source in `src/concentration/`, ~82s. Ends on the disclosure card, then the logo card.
 
 **DRAFTS. Advertising under the SEC Marketing Rule: each requires CCO approval before use.**
+
+## Concentrated stock
+
+| File | What |
+| --- | --- |
+| `out/concentration_4x5.mp4` | 1080x1350, 30fps, H.264. |
+| `out/concentration_1x1.mp4` | 1080x1080 variant, same scenes. |
+| `out/stills/concentration_*.png` | One PNG per scene per format. |
+| `numbers_concentration.md` | The case inputs and the one calculation (tax on selling outright). |
+| `voiceover_script_concentration.txt` | Timed caption lines. |
+
+```bash
+cd video
+npm install
+npm run numbers:conc        # print the numbers; rewrite the two docs above
+npm run stills:conc         # review stills -> out/stills/concentration_*.png
+npm run render:conc:4x5     # out/concentration_4x5.mp4
+npm run render:conc:1x1     # out/concentration_1x1.mp4
+npm run render:conc         # numbers + both MP4s
+npm run render:conc:4x5 -- --props='{"music":false}'   # silent cut (music is on by default here)
+```
+
+The hypothetical client and the assumed tax rate are in `src/concentration/model.ts` (look for `FRANK: VERIFY`).
+Captions and both disclosure paragraphs are in `src/concentration/script.ts`.
 
 ## ESPP dispositions
 

@@ -26,7 +26,12 @@
     "numbers:espp": "tsx scripts/makeEsppDocs.ts",
     "render:espp:4x5": "remotion render src/index.ts Espp4x5 out/espp_4x5.mp4 --codec=h264 --crf=18",
     "render:espp:1x1": "remotion render src/index.ts Espp1x1 out/espp_1x1.mp4 --codec=h264 --crf=18",
-    "render:espp": "npm run numbers:espp && npm run render:espp:4x5 && npm run render:espp:1x1"
+    "render:espp": "npm run numbers:espp && npm run render:espp:4x5 && npm run render:espp:1x1",
+    "stills:conc": "tsx scripts/renderStills.ts conc",
+    "numbers:conc": "tsx scripts/makeConcentrationDocs.ts",
+    "render:conc:4x5": "remotion render src/index.ts Concentration4x5 out/concentration_4x5.mp4 --codec=h264 --crf=18",
+    "render:conc:1x1": "remotion render src/index.ts Concentration1x1 out/concentration_1x1.mp4 --codec=h264 --crf=18",
+    "render:conc": "npm run numbers:conc && npm run render:conc:4x5 && npm run render:conc:1x1"
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.0",
