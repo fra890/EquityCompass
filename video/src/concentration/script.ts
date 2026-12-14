@@ -61,4 +61,11 @@ export const DISCLOSURE_TEXT =
 export const DISCLOSURE_FIRM_LINE =
   "Tax rates and rules are simplified assumptions. Not investment, tax, or legal advice. Tidemark, LLC is an SEC-registered investment adviser. Registration does not imply a certain level of skill or training. Investing involves risk, including loss of principal.";
 
+/** Small line shown at the bottom of every scene. */
+export const FOOTER_DISCLOSURE =
+  "Hypothetical illustration. Not a recommendation or investment, tax, or legal advice. Options, margin, short selling, and leverage involve significant risk, including loss of principal. Full disclosure at end.";
+
+/** Tagline on the logo card. */
+export const TAGLINE = "Equity comp and concentrated stock planning.";
+
 export const kicker = (n: number) => `Hypothetical · option ${n} of 4`;

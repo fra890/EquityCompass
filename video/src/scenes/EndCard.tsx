@@ -5,7 +5,7 @@ import { Highlight } from "../components/Highlight";
 import { useLayout } from "../components/Stage";
 import { C, FONT_BODY, FONT_HEAD } from "../theme";
 
-export const EndCard: React.FC = () => {
+export const EndCard: React.FC<{ tagline?: string }> = ({ tagline = "Equity comp for engineers." }) => {
   const frame = useCurrentFrame();
   const L = useLayout();
   const card = pop(frame, 0.1);
@@ -65,14 +65,15 @@ export const EndCard: React.FC = () => {
           style={{
             fontFamily: FONT_HEAD,
             fontWeight: 700,
-            fontSize: 52,
+            fontSize: tagline.length > 28 ? 42 : 52,
+            lineHeight: 1.25,
             color: C.ink,
             marginTop: L.tall ? 44 : 30,
             opacity: tag,
             transform: `translateY(${(1 - tag) * 18}px)`,
           }}
         >
-          <Highlight at={1.6}>Equity comp for engineers.</Highlight>
+          <Highlight at={1.6}>{tagline}</Highlight>
         </div>
       </div>
     </AbsoluteFill>

@@ -17,7 +17,7 @@ const renderMarked = (text: string) =>
   );
 
 /** Burned-in caption for the current narration line, in the lower third. */
-export const Captions: React.FC<{ lines: TimedLine[]; hidden?: boolean }> = ({ lines, hidden }) => {
+export const Captions: React.FC<{ lines: TimedLine[]; hidden?: boolean; lift?: number }> = ({ lines, hidden, lift = 0 }) => {
   const frame = useCurrentFrame();
   const L = useLayout();
   const { fps } = useVideoConfig();
@@ -33,7 +33,7 @@ export const Captions: React.FC<{ lines: TimedLine[]; hidden?: boolean }> = ({ l
         position: "absolute",
         left: 0,
         right: 0,
-        bottom: L.tall ? 56 : 40,
+        bottom: (L.tall ? 56 : 40) + lift, // lift makes room for a footer line
         height: L.captionZone - (L.tall ? 76 : 56),
         display: "flex",
         alignItems: "center",

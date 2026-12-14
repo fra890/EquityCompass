@@ -1,6 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Sequence } from "remotion";
 import { Captions } from "../components/Captions";
+import { FooterDisclosure, FOOTER_LIFT } from "../components/FooterDisclosure";
 import { Grain, PaperBackground } from "../components/Paper";
 import { MusicBed, SceneWrap } from "../components/SceneWrap";
 import { Disclosure } from "../scenes/Disclosure";
@@ -13,7 +14,7 @@ import { LongShort } from "./scenes/LongShort";
 import { Principle } from "./scenes/Principle";
 import { Problem } from "./scenes/Problem";
 import { Sell } from "./scenes/Sell";
-import { DISCLOSURE_FIRM_LINE, DISCLOSURE_TEXT } from "./script";
+import { DISCLOSURE_FIRM_LINE, DISCLOSURE_TEXT, FOOTER_DISCLOSURE, TAGLINE } from "./script";
 import { LINES, SCENES, SCENE_TIMING, TOTAL_FRAMES, type SceneId } from "./timeline";
 
 const SCENE_COMPONENTS: Record<SceneId, React.FC> = {
@@ -27,7 +28,7 @@ const SCENE_COMPONENTS: Record<SceneId, React.FC> = {
   principle: Principle,
   disclosure: () => <Disclosure text={DISCLOSURE_TEXT} firmLine={DISCLOSURE_FIRM_LINE} />,
   // The Tidemark logo card is the last thing on screen.
-  endcard: EndCard,
+  endcard: () => <EndCard tagline={TAGLINE} />,
 };
 
 export type ConcentrationProps = {
@@ -49,7 +50,9 @@ export const ConcentrationVideo: React.FC<ConcentrationProps> = ({ music, musicV
           <SceneWrap duration={last ? duration + 30 : duration}>
             <Scene />
           </SceneWrap>
-          <Captions lines={LINES[id]} />
+          <Captions lines={LINES[id]} lift={FOOTER_LIFT} />
+          {/* the full disclosure card needs no footer of its own */}
+          {id === "disclosure" ? null : <FooterDisclosure text={FOOTER_DISCLOSURE} tone={id === "endcard" ? "light" : "dark"} />}
         </Sequence>
       );
     })}
